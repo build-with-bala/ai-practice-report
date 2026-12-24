@@ -168,9 +168,12 @@ export function computeGlobals(t: SessionTable, stats: readonly SessionStats[], 
   let reworkMarked = false; // any commit of the window, by anyone, marked as rework: the history uses the conventions
   let own = 0;
   let ai = 0;
-  // each commit counts once among the kept repos (by `commitKey`: first by repository key, then the repo's own order);
+  // each commit counts once among the kept repos (by `commitKey`: first by repository key, then the repo's own order),
+  // and once in the rework share among those read with file lists (a partial clone never takes a commit out of it);
   // a cut list (`commitsReach`) starts its windows no earlier than its reach, and the spans start where counting did
   const counted = new Set<string>();
+  const reworkCounted = new Set<string>();
+  const once = (seen: Set<string>) => (c: CommitFact): boolean => { const k = commitKey(c); return !seen.has(k) && (seen.add(k), true); };
   let ownStart = Infinity;
   let reworkStart = Infinity;
   for (const key of [...keptRepos].sort()) {
@@ -181,8 +184,7 @@ export function computeGlobals(t: SessionTable, stats: readonly SessionStats[], 
     const repoReworkFrom = Math.max(reworkFrom!, reach);
     ownStart = Math.min(ownStart, ownFrom);
     const commits = r.commits.filter((c) => inRange(c.ts) && c.ts <= hi);
-    const first = commits.filter((c) => { const k = commitKey(c); return !counted.has(k) && (counted.add(k), true); });
-    for (const c of first) {
+    for (const c of commits.filter(once(counted))) {
       if (!c.mine || c.ts < ownFrom) continue;
       own++;
       if (c.ai !== undefined || c.generated !== undefined) ai++;
@@ -191,7 +193,7 @@ export function computeGlobals(t: SessionTable, stats: readonly SessionStats[], 
     reworkStart = Math.min(reworkStart, repoReworkFrom);
     const later = commits.filter((c) => c.rework !== undefined);
     if (later.length > 0) reworkMarked = true;
-    for (const c of first) {
+    for (const c of commits.filter(once(reworkCounted))) {
       if (!c.mine || c.rework === "revert" || c.ts < repoReworkFrom) continue;
       reworkDen++;
       if (reworkedBy(c, later)) reworked++;

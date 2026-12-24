@@ -383,6 +383,18 @@ describe("computeGlobals", () => {
     expect([one.aiCoauthoredShare.n, one.reworkShare.n]).toEqual([4, both.reworkShare.n]);
   });
 
+  test("a commit shared with a clone read without file lists still counts in the rework share", () => {
+    const shared = (): CommitFact[] => [commit(T0 + HOUR, "s1", ["f1"], { id: "id1" }), commit(T0 + 2 * HOUR, "s2", ["f1"], { id: "id2", rework: "fix" })];
+    const evs: Ev[] = [sess("a", { projectKey: "PK" }), prompt("a", T0), sess("b", { projectKey: "PS" }), prompt("b", T0)];
+    const full = (key: string, pk: string) => repo(key, [pk], { commits: shared() });
+    const partial = (key: string, pk: string) => repo(key, [pk], { commits: shared().map((c) => ({ ...c, files: [] })), fileLists: false });
+    for (const repos of [[partial("R", "PK"), full("S", "PS")], [full("R", "PK"), partial("S", "PS")]]) {
+      const g = globalsOf(evs, { repos: signals(repos), now: T0 + 15 * DAY }).g;
+      expect([g.reworkShare.value, g.reworkShare.n]).toEqual([0.5, 2]);
+      expect(g.aiCoauthoredShare.n).toBe(2);
+    }
+  });
+
   test("counting a shared commit once does not depend on the scan's salt", () => {
     const run = (fill: number) => {
       const salt = new Uint8Array(32).fill(fill);

@@ -156,7 +156,6 @@ export async function collectRepoSignals(input: RepoSignalInput, o: RepoSignalOp
   const skip = (reason: string, n = 1) => { if (n > 0) skipped[reason] = (skipped[reason] ?? 0) + n; };
   const roots = new Map<string, string>();
   const repos: RepoFacts[] = [];
-  /** Each repo read, with its commits' full shas: memory only, for this pass. */
   // the window start, only when it is a date in range (a NaN or far date would throw in `toISOString`): else none
   const from = input.detailFrom;
   const since = from !== undefined && Number.isFinite(from) && from - 3 * DAY_MS >= 0 && from <= input.now + DAY_MS ? from - 3 * DAY_MS : undefined;
