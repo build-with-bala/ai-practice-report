@@ -109,6 +109,10 @@ describe("codex rollouts: Task 11 scenario", () => {
     expect(r.store.forSession(r3, "usage")).toHaveLength(1);
     // rate limits belong to the account, not a session: R1's, then R3's own (its copied 40 % is skipped), then R2's
     expect(r.store.all("ratelimit").map((x) => [x.window, x.usedPercent])).toEqual([["primary", 10], ["secondary", 2], ["primary", 11], ["primary", 41], ["primary", 20]]);
+    // each reading, and each file fact, still names the rollout's session (the scope rules treat it like its session)
+    const sessions = new Set(r.store.all("session").map((x) => x.id));
+    for (const x of [...r.store.all("ratelimit"), ...r.store.all("file")]) expect(sessions.has(x.sessionId!)).toBe(true);
+    expect(r.store.forSession(r3, "ratelimit").map((x) => x.usedPercent)).toEqual([41]);
   });
 
   test("turns, usage, rate limits and markers of the cli rollout", async () => {
@@ -244,16 +248,20 @@ describe("codex rollouts: prompts", () => {
     expect(byOrigin("scripted")).toEqual([false, false]);
   });
 
-  test("sources: exec is scripted, mcp is peer, any other string is human, Claude Code as originator is peer whatever the source", async () => {
+  test("sources: exec is scripted, mcp is peer, the CLI's other strings human, an unknown one system and drift; Claude Code as originator is peer whatever the source", async () => {
     const cases: [unknown, string | undefined, string, string][] = [
       ["cli", undefined, "human", "cli"],
       ["vscode", undefined, "human", "vscode"],
       ["mcp", undefined, "peer", "mcp"],
       ["exec", undefined, "scripted", "exec"],
       ["exec", "Claude Code", "peer", "exec"],
-      [CANARY.prompt, undefined, "human", "other"],
+      [CANARY.prompt, undefined, "system", "other"],
       [{ subagent: "review" }, undefined, "subagent", "subagent"],
       [{ subagent: { thread_spawn: { parent_thread_id: "not-a-uuid", depth: 2, agent_role: CANARY.project } } }, undefined, "subagent", "subagent"],
+      ["internal", undefined, "system", "internal"], // the CLI's own work
+      [{ internal: CANARY.project }, undefined, "system", "internal"], // a known name holding data: its data never read
+      [["subagent"], undefined, "system", "other"], // shapes the CLI is not known to write: never a human
+      [42, undefined, "system", "other"],
     ];
     const ids = cases.map(([source, originator], i) => {
       const x = rollout((r) => r.user("go"), { source, ...(originator !== undefined && { originator }) }, fixtureStart() + i * 60_000);
@@ -265,8 +273,8 @@ describe("codex rollouts: prompts", () => {
     const deep = r.store.session(sidOf(ids[7]!))!;
     expect(deep).toMatchObject({ parentId: sidOf(keyedHash(r.salt, "not-a-uuid")), spawnDepth: 2, agentType: keyedHash(r.salt, CANARY.project) });
     expect(r.store.session(sidOf(ids[6]!))!.parentId).toBeUndefined();
-    expect(r.store.all("prompt").map((p) => p.origin)).toEqual(["human", "human", "peer", "scripted", "peer", "human"]);
-    expect(r.coverage[0]!.unknownTypes).toEqual({});
+    expect(r.store.all("prompt").map((p) => p.origin)).toEqual(["human", "human", "peer", "scripted", "peer", "system", "system", "system", "system", "system"]);
+    expect(r.coverage[0]!.unknownTypes).toEqual({ "session_meta.source:(other)": 1, "session_meta.source:shape": 2 });
     expectNoCanaries(allEvents(r));
   });
 });
@@ -307,6 +315,21 @@ describe("codex rollouts: tools", () => {
     const r = await run();
     expect(r.store.all("tool").map((t) => [t.callId, t.category, t.ok])).toEqual([
       [keyedHash(r.salt, "exec-twice"), "test", true], [keyedHash(r.salt, "call_early"), "build", false],
+    ]);
+  });
+
+  test("FileChange items of one shape on different files in one turn (a Code Mode loop) all count: items dedupe by id, never by shape", async () => {
+    const diff = "@@ -1,3 +1,3 @@\n-a\n-b\n-c\n+x\n+y\n+z\n";
+    const r1 = rollout((r) => {
+      r.cell("for (const f of files) await tools.apply_patch(patchFor(f));");
+      r.fileChange({ "/p/src/a.ts": { type: "update", unified_diff: diff } }, { id: "fc-a" })
+        .fileChange({ "/p/src/b.ts": { type: "update", unified_diff: diff } }, { id: "fc-b" })
+        .fileChange({ "/p/src/b.ts": { type: "update", unified_diff: diff } }, { id: "fc-b" }); // the same item again: once
+    });
+    r1.write(h);
+    const r = await run();
+    expect(r.store.all("tool").map((t) => [t.callId, t.category, t.editExt, t.linesAdded, t.linesRemoved])).toEqual([
+      [keyedHash(r.salt, "fc-a"), "edit", "ts", 3, 3], [keyedHash(r.salt, "fc-b"), "edit", "ts", 3, 3],
     ]);
   });
 
@@ -355,6 +378,34 @@ describe("codex rollouts: tools", () => {
       ["apply_patch", "edit", "kt", 1, 0, undefined],
     ]);
     expect(toolsByTs(r).find((t) => t.editExt === "go")).not.toHaveProperty("linesRemoved");
+  });
+
+  test("a patch call with no file section is no edit, and is counted: skipped empty-patch", async () => {
+    rollout((r) => {
+      r.fn("shell_command", { command: "apply_patch" });
+      r.fn("exec_command", { cmd: "apply_patch '*** Begin Patch\n*** End Patch'" });
+      r.fn("apply_patch", { input: "" });
+      r.fn("exec_command", { cmd: "echo hi" });
+    }).write(h);
+    const r = await run();
+    expect(r.store.all("tool").map((t) => t.name)).toEqual(["exec_command"]);
+    expect(r.coverage.find((c) => c.source === "codex.rollouts")!.skipped["empty-patch"]).toBe(3);
+  });
+
+  test("a shell call that runs apply_patch, completed by the CLI's file change under the call's id, is one edit per file", async () => {
+    const r1 = rollout((r) => {
+      const p = r.fn("exec_command", { cmd: "apply_patch <<'EOF'\n*** Begin Patch\n*** Update File: src/a.ts\n@@\n-old\n+new\n+more\n*** Add File: b.md\n+x\n*** End Patch\nEOF" });
+      r.fileChange({
+        [`${CANARY.path}/src/a.ts`]: { type: "update", unified_diff: "@@ -1 +1,2 @@\n-old\n+new\n+more\n" },
+        [`${CANARY.path}/b.md`]: { type: "add", content: "x\n" },
+      }, { id: p });
+    });
+    r1.write(h);
+    const r = await run();
+    expect(toolsByTs(r).map((t) => [t.name, t.category, t.editExt, t.linesAdded, t.linesRemoved, t.ok])).toEqual([
+      ["apply_patch", "edit", "ts", 2, 1, true], ["apply_patch", "edit", "md", 1, 0, true],
+    ]);
+    expectNoCanaries(allEvents(r));
   });
 
   test("a line whose time is well-formed but implausible counts once, as bad-ts; one without a time is drift and no-ts", async () => {

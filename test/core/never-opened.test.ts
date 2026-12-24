@@ -9,11 +9,13 @@ import { __observeQueries, openRo } from "../../core/io/sqlite";
 import { TempRegistry } from "../../core/io/temp";
 import { scan, type ScanOptions, type ScanResult } from "../../core/scan";
 import { registry } from "../../core/sources/registry";
+import type { Candidate, SourcePlugin } from "../../core/sources/types";
 import { buildAntigravity } from "../fixtures/antigravity";
 import { buildCcLifetime, buildCcTranscripts } from "../fixtures/claude-code";
 import { buildCodexIndex, buildCodexRollouts } from "../fixtures/codex";
 import { buildCopilot, jetbrainsRel } from "../fixtures/copilot";
 import { buildAgentCli, buildCursor } from "../fixtures/cursor";
+import { isolateGitHome, makeRepo } from "../fixtures/repos";
 import { CANARY } from "../kit/canary";
 import { fakeHome, type FakeHome } from "../kit/home";
 
@@ -30,10 +32,14 @@ const CREDENTIAL_TABLE = /account|credential|auth|token|oauth|secret/i;
 interface Open { path: string; how: OpenHow }
 
 let h: FakeHome;
+let restoreHome: () => void = () => {};
+// the engine's git inherits this process's environment: HOME points into the fake home, so it reads no developer config
 beforeEach(() => {
   h = fakeHome();
+  restoreHome = isolateGitHome(path.join(h.root, "git-home"));
 });
 afterEach(() => {
+  restoreHome();
   __observeOpens(undefined);
   __observeQueries(undefined);
   h.cleanup();
@@ -190,6 +196,53 @@ describe("never-opened files", () => {
   });
 });
 
+describe("repo files: only the allowlisted ones are opened", () => {
+  /** A plugin that reports one recent detail-window session in `dir`. */
+  const sessionIn = (dir: string): SourcePlugin => ({
+    tool: "codex", id: "fake-sessions", tier: "P0", beta: false, describe: { reads: [], neverReads: [] },
+    locate: (): Candidate[] => [{ root: h.root, home: h.root, wsl: false }],
+    scan: async (_c, ctx) => {
+      ctx.emit({ k: "session", tool: "codex", source: "fake-sessions", id: "codex:s0", window: "detail", origin: "human",
+        start: ctx.now - 2 * 86_400_000, end: ctx.now - 86_400_000, models: [], projectKey: ctx.registerCwd(dir) });
+    },
+  });
+
+  test("a scan opens a repo's instruction files, hooks, CI and pre-commit config — never source files, .env, secrets or settings.local.json", async () => {
+    const allowed = ["CLAUDE.md", "AGENTS.md", "GEMINI.md", ".cursorrules", ".cursor/rules/a.mdc", ".claude/settings.json", ".github/workflows/ci.yml",
+      ".pre-commit-config.yaml", "lefthook.yml", ".husky/pre-commit", "pkg/CLAUDE.md"];
+    const planted = ["src/index.ts", ".env", "secrets.json", "package.json", ".claude/settings.local.json", "pkg/index.ts", "README.md", ".cursor/mcp.json",
+      ".github/dependabot.yml", ".husky/_/husky.sh"];
+    const files: Record<string, string> = {};
+    for (const rel of allowed) files[rel] = rel.endsWith(".json") ? "{}" : "x\n";
+    for (const rel of planted) files[rel] = rel.endsWith(".json") ? JSON.stringify({ token: CANARY.secret }) : `${CANARY.secret}\n`;
+    const repo = makeRepo(path.join(h.env.home, "code", "repo"), [{ files, message: "init", at: Date.now() - 3 * 86_400_000 }]);
+    // links where allowlisted files go: out of the repo, to a source file inside it, and one allowed link (folder links:
+    // files.test.ts)
+    const outside = h.write(path.join("elsewhere", "ci.yml"), `run: ${CANARY.secret}\n`);
+    const links: [target: string, at: string][] = [
+      [outside, ".github/workflows/up.yml"], [path.join("..", "..", "src", "index.ts"), ".cursor/rules/b.md"],
+      [path.join("..", "AGENTS.md"), "pkg/AGENTS.md"],
+    ];
+    let linked = true;
+    for (const [target, at] of links) linked &&= link(target, path.join(repo, at));
+
+    const { r, opens } = await recordScan({ env: h.env, plugins: [sessionIn(path.join(repo, "pkg"))], handleSignals: false });
+
+    expect(r.repos.status).toBe("ok");
+    // git names the repo by its long path; on Windows the temp home may be spelled with a short (8.3) name, which only the
+    // native realpath expands
+    const native = (p: string) => { try { return realpathSync.native(p); } catch { return p; } };
+    expect(violations(opens.map((o) => ({ ...o, path: native(o.path) })), native(h.root))).toEqual([]);
+    // every open, by its real path: none may leave the repo — flagged, never filtered out
+    const rels = opens.map((o) => path.relative(native(repo), native(o.path)).split(path.sep).join("/"));
+    expect(rels.filter((rel) => rel === ".." || rel.startsWith("../") || path.isAbsolute(rel))).toEqual([]);
+    // the allowed link (pkg/AGENTS.md → AGENTS.md) is opened by its real path
+    expect(rels.sort()).toEqual([...allowed, ...(linked ? ["AGENTS.md"] : [])].sort());
+    expect(opens.every((o) => o.how === "read")).toBe(true);
+    if (linked) expect(r.repos.skipped["file-outside"]).toBe(2);
+  });
+});
+
 describe("the refusal: no core/io primitive opens a never-opened file", () => {
   test("isNeverOpened: by name and by ending, in any case, and through a link by the file behind it; other files are not", () => {
     const yes = [...PLANTED, ".ssh/id_rsa", "Library/Keychains/login.keychain-db", "x/AUTH.JSON", "certs/server.KEY"];
@@ -198,6 +251,22 @@ describe("the refusal: no core/io primitive opens a never-opened file", () => {
     expect(no.filter((rel) => isNeverOpened(path.join(h.env.home, rel)))).toEqual([]);
     const linked = path.join(h.env.home, "innocent.jsonl");
     if (link(h.write(".codex/auth.json", "{}"), linked)) expect(isNeverOpened(linked)).toBe(true);
+  });
+
+  test("isNeverOpened: every link of a chain is checked by name, not only the first and the last", () => {
+    // history.jsonl → auth.json (itself a link) → vault/codex-store: the middle name is a credential's
+    const target = h.write("vault/codex-store", JSON.stringify({ token: CANARY.secret }));
+    const middle = path.join(h.env.home, ".codex", "auth.json");
+    mkdirSync(path.dirname(middle), { recursive: true });
+    const first = path.join(h.env.home, ".claude", "history.jsonl");
+    mkdirSync(path.dirname(first), { recursive: true });
+    if (!link(target, middle) || !link(middle, first)) return;
+    expect([isNeverOpened(first), isNeverOpened(middle), isNeverOpened(target)]).toEqual([true, true, false]);
+    // a chain of ordinary names stays readable
+    const plain = path.join(h.env.home, "notes", "plain.json");
+    mkdirSync(path.dirname(plain), { recursive: true });
+    const plainTarget = h.write("data/plain-target.json", "{}");
+    if (link(plainTarget, plain)) expect(isNeverOpened(plain)).toBe(false);
   });
 
   /** The OAuth, token and secret files that AI CLIs and editors keep beside their data, by name (a pattern and an ending included). */

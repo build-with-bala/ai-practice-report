@@ -522,7 +522,7 @@ describe("antigravity cli: conversations/<id>.db steps", () => {
     expect(markers(r, "denial").map((m) => [m.detail, m.ts - at])).toEqual([["user", 0]]);
   });
 
-  test("times from the step metadata: without metadata or a creation time no-ts; metadata that is not protobuf is drift; errors only with a time", async () => {
+  test("times from the step metadata: without metadata or a creation time no-ts, an implausible one bad-ts; metadata that is not protobuf is drift; errors only with a time", async () => {
     const at = t0();
     writeSteps(h, P, [
       { type: STEP.VIEW_FILE, ts: at },
@@ -537,7 +537,8 @@ describe("antigravity cli: conversations/<id>.db steps", () => {
     expect(tools(r).map((t) => t.ts - at)).toEqual([0]);
     expect(markers(r, "error").map((m) => m.ts - at)).toEqual([1_000]);
     const cov = covOf(r, "antigravity.cli");
-    expect([cov.skipped, cov.unknownTypes]).toEqual([{ "no-ts": 3 }, { "steps.metadata:shape": 2 }]);
+    // a creation time of 7 s after the epoch is a time, but implausible: bad-ts
+    expect([cov.skipped, cov.unknownTypes]).toEqual([{ "no-ts": 2, "bad-ts": 1 }, { "steps.metadata:shape": 2 }]);
     expectNoCanaries([...allEvents(r), r.coverage]);
   });
 
@@ -629,7 +630,7 @@ describe("antigravity cli: transcript.jsonl", () => {
     const r = await run([agCli]);
     expect([r.store.all("prompt").length, r.store.all("usage").length]).toEqual([1, 1]);
     expect(r.store.session(sidOf(P))).toMatchObject({ window: "detail", origin: "human", surface: "cli", start: at, end: at + 1_000 });
-    expect(covOf(r, "antigravity.cli")).toMatchObject({ records: 2, skipped: { parse: 1 }, files: 1 });
+    expect(covOf(r, "antigravity.cli")).toMatchObject({ records: 2, skipped: { partial: 1 }, files: 1 }); // the cut-off last line
   });
 });
 
@@ -671,6 +672,21 @@ describe("antigravity history: history.jsonl (its own lifetime source)", () => {
     expectNoCanaries([...allEvents(r), r.coverage]);
   });
 
+  test("a history prompt carries the project key a session of the same folder carries, its workspace a path or a file URI; the folder itself never", async () => {
+    const at = fixtureStart();
+    writeSummaries(h, [{ id: P, input: at, modified: at + MIN }]); // its workspace: file://<the canary folder>
+    h.writeJsonl(historyRel, [
+      historyLine({ display: "Refactor the importer", timestamp: at }),
+      { ...historyLine({ display: "Add tests", timestamp: at + MIN }), workspace: `file://${CANARY.path}` },
+      { ...historyLine({ display: "No folder", timestamp: at + 2 * MIN }), workspace: undefined },
+    ]);
+    const r = await run([agCli, agHistory]);
+    const session = r.store.session(sidOf(P))!;
+    expect(session.projectKey).toBe(keyedHash(r.salt, normalizePath(CANARY.path)));
+    expect(byTime(r.store.all("prompt")).map((p) => p.projectKey)).toEqual([session.projectKey, session.projectKey, undefined]);
+    expectNoCanaries([...allEvents(r), r.coverage]);
+  });
+
   test("a history.jsonl that is not a regular file counts not-file", async () => {
     mkdirSync(path.join(h.env.home, historyRel), { recursive: true });
     const r = await run([agHistory]);
@@ -697,7 +713,7 @@ describe("antigravity cli: stores", () => {
     const logs: string[] = [];
     let r: Result;
     try {
-      r = await scan({ env: h.env, plugins: [agCli], onLog: (level, code) => logs.push(`${level} ${code}`) });
+      r = await scan({ env: h.env, plugins: [agCli], onLog: (level, code) => { if (code !== "scan.gc") logs.push(`${level} ${code}`); } });
     } finally {
       release();
     }

@@ -7,7 +7,14 @@ import { detectEnv } from "../../../core/env/env";
 import type { RoDb } from "../../../core/io/sqlite";
 import { TempRegistry } from "../../../core/io/temp";
 import { Tally } from "../../../core/sources/common/coverage";
-import { PAGE, Pass, q, readStore } from "../../../core/sources/common/sqlite";
+import { cmpCodePoints, PAGE, Pass, q, readStore } from "../../../core/sources/common/sqlite";
+import { scan } from "../../../core/scan";
+import { agCli } from "../../../core/sources/antigravity";
+import { cuIde, cuTracking } from "../../../core/sources/cursor";
+import { stepsRel } from "../../fixtures/antigravity";
+import { globalRel, trackingRel } from "../../fixtures/cursor";
+import { pbEncode } from "../../kit/pb";
+import { fakeHome, type FakeHome } from "../../kit/home";
 import type { ScanCtx } from "../../../core/sources/types";
 import { lockAboveCopyLimit } from "../../kit/home";
 
@@ -20,10 +27,11 @@ const busy = (ms: number): void => {
 };
 
 /**
- * A store that answers rowid pages: the n-th query (1-based) returns `sizes[n - 1]` rows (none past the list), each one
- * holding the thread for `ms` first; `fail` replaces the n-th query with that error. Every query's parameters are kept.
+ * A store that answers rowid pages: the n-th query (1-based) returns `sizes[n - 1]` rows (none past the list), or
+ * `sizes(n)` rows, each one holding the thread for `ms` first; `fail` replaces the n-th query with that error. Every
+ * query's parameters are kept.
  */
-function stubDb(sizes: number[], o: { ms?: number; fail?: Map<number, Error> } = {}): RoDb & { params: unknown[][] } {
+function stubDb(sizes: number[] | ((n: number) => number), o: { ms?: number; fail?: Map<number, Error> } = {}): RoDb & { params: unknown[][] } {
   let rid = 0;
   const params: unknown[][] = [];
   return {
@@ -35,7 +43,8 @@ function stubDb(sizes: number[], o: { ms?: number; fail?: Map<number, Error> } =
       if (o.ms !== undefined) busy(o.ms);
       const err = o.fail?.get(params.length);
       if (err) throw err;
-      return Array.from({ length: sizes[params.length - 1] ?? 0 }, () => ({ rid: ++rid })) as T[];
+      const n = typeof sizes === "function" ? sizes(params.length) : sizes[params.length - 1] ?? 0;
+      return Array.from({ length: n }, () => ({ rid: ++rid })) as T[];
     },
     get: () => undefined,
     tables: () => [],
@@ -57,22 +66,31 @@ const tallyOf = () => new Tally("codex", "test.pass", "lifetime");
 
 describe("Pass", () => {
   test("each page waits for a turn of the event loop once the slice is used up: a timer armed before a long pass fires during it", async () => {
-    const db = stubDb([PAGE, PAGE, PAGE, 7], { ms: 30 });
-    const tally = tallyOf();
+    // Ordering only, never wall-clock: the store hands out full pages until the timer has fired, then a short last page.
+    // A pass that never gave the event loop a turn would read all MAX_PAGES full pages with the timer still pending.
+    const MAX_PAGES = 100;
     let fired = false;
+    let firedBefore: number | undefined; // the query that first saw the timer fired
+    const db = stubDb((n) => {
+      if (fired && firedBefore === undefined) firedBefore = n;
+      return fired || n > MAX_PAGES ? 7 : PAGE;
+    }, { ms: 30 });
+    const tally = tallyOf();
     setTimeout(() => { fired = true; }, 1);
     const pages: number[] = [];
     let firedFirst: boolean | undefined;
     const done = await new Pass(db, "t", tally, ctxFor(), "t.db-query").byRowid(SQL, (rows) => pages.push(rows.length)).then((v) => {
-      firedFirst = fired; // read as the pass resolves, before any other timer could run
+      firedFirst = fired; // read as the pass resolves
       return v;
     });
     expect(firedFirst).toBe(true);
+    expect(firedBefore).toBeDefined(); // the timer ran while the pass still had pages to read
+    const full = firedBefore! - 1;
     expect(done).toBe(true);
-    expect(pages).toEqual([PAGE, PAGE, PAGE, 7]);
-    expect(tally.records).toBe(3 * PAGE + 7);
+    expect(pages).toEqual([...Array.from({ length: full }, () => PAGE), 7]);
+    expect(tally.records).toBe(full * PAGE + 7);
     // each page resumes after the last rowid read, PAGE rows at a time
-    expect(db.params).toEqual([[Number.MIN_SAFE_INTEGER, PAGE], [PAGE, PAGE], [2 * PAGE, PAGE], [3 * PAGE, PAGE]]);
+    expect(db.params).toEqual(Array.from({ length: full + 1 }, (_, i) => [i === 0 ? Number.MIN_SAFE_INTEGER : i * PAGE, PAGE]));
   });
 
   test("an abort inside a page's mapping ends the pass before the next full page: false", async () => {
@@ -134,6 +152,133 @@ describe("Pass", () => {
   });
 });
 
+/** A store that answers key pages from `pages`: the n-th query returns `pages[n - 1]` as `{ key }` rows (none past the list). */
+function keyStub(pages: unknown[][]): RoDb & { params: unknown[][] } {
+  const params: unknown[][] = [];
+  return {
+    params, copied: false, immutable: false,
+    all<T>(_sql: string, ...p: unknown[]): T[] {
+      params.push(p);
+      return (pages[params.length - 1] ?? []).map((key) => ({ key })) as T[];
+    },
+    get: () => undefined, tables: () => [], columns: () => [], close: () => {},
+  };
+}
+
+const KEY_SQL = "SELECT key FROM kv WHERE key > ? AND key < ? ORDER BY key LIMIT ?";
+
+describe("Pass: pages that must advance", () => {
+  test("byKey: each page resumes after the last key read, inside the range; a short page ends it: true", async () => {
+    const db = keyStub([["a:1", "a:2"], ["a:3", "a:4"], ["a:5"]]);
+    const tally = tallyOf();
+    const seen: unknown[] = [];
+    expect(await new Pass(db, "kv", tally, ctxFor(), "t.db-query", { page: 2 }).byKey(KEY_SQL, "a:", "a;", (rows) => seen.push(...rows.map((r) => r.key)))).toBe(true);
+    expect(seen).toEqual(["a:1", "a:2", "a:3", "a:4", "a:5"]);
+    expect(db.params).toEqual([["a:", "a;", 2], ["a:2", "a;", 2], ["a:4", "a;", 2]]);
+    expect([tally.records, tally.unknownTypes]).toEqual([5, {}]);
+  });
+
+  test("byKey: a last key that does not sort after the start (as Bun reads text that is not UTF-8), or lies outside the range, ends the pass as drift page-stalled", async () => {
+    for (const bad of ["", "a:", "a:0", "a;", "b", 7]) {
+      const db = keyStub([["a:1", "a:2"], ["a:3", bad]]);
+      const tally = tallyOf();
+      const logs: string[] = [];
+      const pass = new Pass(db, "kv", tally, ctxFor({ logs }), "t.db-query", { page: 2 });
+      let rows = 0;
+      expect(await pass.byKey(KEY_SQL, "a:", "a;", (r) => { rows += r.length; })).toBe(false);
+      expect(rows).toBe(4); // the rows already handed on stay
+      expect([db.params.length, pass.failed, tally.unknownTypes, logs]).toEqual([2, true, { "page-stalled:kv": 1 }, ["t.db-query"]]);
+    }
+  });
+
+  test("byRowid: a last rowid that is not a safe integer, or does not rise, ends the pass as drift page-stalled; a prefix goes before the pass's drift keys", async () => {
+    for (const bad of [2 ** 62, Number.MAX_SAFE_INTEGER + 1, 1, 2, -5, "3", 2.5]) {
+      const params: unknown[][] = [];
+      const db: RoDb = {
+        copied: false, immutable: false,
+        all<T>(_sql: string, ...p: unknown[]): T[] { params.push(p); return (params.length === 1 ? [{ rid: 1 }, { rid: 2 }] : [{ rid: 3 }, { rid: bad }]) as T[]; },
+        get: () => undefined, tables: () => [], columns: () => [], close: () => {},
+      };
+      const tally = tallyOf();
+      expect(await new Pass(db, "t", tally, ctxFor(), "t.db-query", { page: 2, driftPrefix: "store." }).byRowid(SQL, () => {})).toBe(false);
+      expect([params.length, tally.records, tally.unknownTypes]).toEqual([2, 4, { "store.page-stalled:t": 1 }]);
+    }
+  });
+
+  test("cmpCodePoints orders as UTF-8 bytes do, not as UTF-16 units", () => {
+    expect(cmpCodePoints("\u{1F600}", "\uFFFD")).toBeGreaterThan(0); // UTF-16 units would put the pair first
+    expect(cmpCodePoints("ab", "abc")).toBeLessThan(0);
+    expect(cmpCodePoints("ab", "ab")).toBe(0);
+    expect(cmpCodePoints("b", "a\u{1F600}")).toBeGreaterThan(0);
+  });
+});
+
+describe("Pass: stores whose pages cannot advance end, with drift, in every reader", () => {
+  let h: FakeHome;
+  afterEach(() => h?.cleanup());
+  const big = 2n ** 62n;
+
+  test("an Antigravity step store whose rowids lie above 2^53", async () => {
+    h = fakeHome();
+    const id = "11111111-2222-4333-8444-555555555555";
+    const db = new Database(h.sqlite(stepsRel(id), ["CREATE TABLE steps (idx INTEGER, step_type INTEGER NOT NULL DEFAULT 0, status INTEGER NOT NULL DEFAULT 0, metadata BLOB, error_details BLOB, step_payload BLOB)"]));
+    const now = Date.now();
+    const ins = db.query("INSERT INTO steps (rowid, idx, step_type, status, metadata) VALUES (?, ?, 8, 3, ?)");
+    for (let i = 1; i <= 40; i++) ins.run(big + BigInt(i), i, pbEncode([[1, pbEncode([[1, Math.floor((now - 3_600_000 + i * 1000) / 1000)], [2, 0]])]]));
+    ins.finalize();
+    db.close();
+    const r = await scan({ env: h.env, plugins: [agCli], repoSignals: false, handleSignals: false });
+    const cov = r.coverage.find((c) => c.window === "detail")!;
+    expect(cov.status).toBe("drift");
+    expect(cov.unknownTypes["page-stalled:steps"]).toBe(1);
+    expect(cov.records).toBeLessThanOrEqual(40);
+    expect(r.store.all("tool").length).toBeLessThanOrEqual(40);
+  });
+
+  test("a Cursor store whose composer keys are not valid UTF-8", async () => {
+    h = fakeHome();
+    const db = new Database(h.sqlite(globalRel(h), ["CREATE TABLE ItemTable (key TEXT UNIQUE ON CONFLICT REPLACE, value BLOB)", "CREATE TABLE cursorDiskKV (key TEXT UNIQUE ON CONFLICT REPLACE, value BLOB)"]));
+    const value = JSON.stringify({ createdAt: Date.now() - 60_000, lastUpdatedAt: Date.now() - 30_000 });
+    const ROWS = PAGE + 100;
+    // one statement, finalized before the store is closed: Windows cannot remove a file a statement still holds
+    const ins = db.prepare("INSERT INTO cursorDiskKV (key, value) VALUES (CAST(? AS TEXT), ?)");
+    const prefix = Buffer.from("composerData:", "utf8");
+    db.exec("BEGIN");
+    for (let i = 0; i < ROWS; i++) ins.run(Buffer.concat([prefix, Buffer.from([0xff]), Buffer.from(String(i).padStart(6, "0"), "utf8")]), value);
+    db.exec("COMMIT");
+    ins.finalize();
+    db.close();
+    const r = await scan({ env: h.env, plugins: [cuIde], repoSignals: false, handleSignals: false });
+    const life = r.coverage.find((c) => c.window === "lifetime")!;
+    expect(life.status).toBe("drift");
+    expect(life.unknownTypes["page-stalled:cursorDiskKV"]).toBe(1);
+    expect(life.records).toBeLessThanOrEqual(ROWS);
+  });
+
+  test("a Cursor tracking store with more than a page of rows above 2^53; the same rows at ordinary rowids are all read", async () => {
+    const ROWS = PAGE * 2 + 500;
+    for (const base of [0n, big]) {
+      h = fakeHome();
+      const db = new Database(h.sqlite(trackingRel, ["CREATE TABLE scored_commits (commitHash TEXT, commitDate INTEGER, scoredAt INTEGER, tabLinesAdded INTEGER, composerLinesAdded INTEGER, humanLinesAdded INTEGER)"]));
+      const now = Date.now();
+      const ins = db.query("INSERT INTO scored_commits (rowid, commitHash, commitDate, tabLinesAdded, humanLinesAdded) VALUES (?, ?, ?, 1, 1)");
+      db.exec("BEGIN");
+      for (let i = 1; i <= ROWS; i++) ins.run(base + BigInt(i), `h${i}`, now - 86_400_000 + i);
+      db.exec("COMMIT");
+      ins.finalize();
+      db.close();
+      const r = await scan({ env: h.env, plugins: [cuTracking], repoSignals: false, handleSignals: false });
+      const cov = r.coverage[0]!;
+      if (base === 0n) expect([cov.status, cov.records, r.store.all("commit").length]).toEqual(["ok", ROWS, ROWS]);
+      else {
+        expect([cov.status, cov.unknownTypes]).toEqual(["drift", { "page-stalled:scored_commits": 1 }]);
+        expect(cov.records).toBe(PAGE); // the first page stays; nothing is read twice
+      }
+      h.cleanup();
+    }
+  });
+});
+
 describe("readStore", () => {
   const roots: string[] = [];
   afterEach(() => { for (const r of roots.splice(0)) rmSync(r, { recursive: true, force: true }); });
@@ -185,6 +330,26 @@ describe("readStore", () => {
       release();
     }
     expect([read, tally.skipped, tally.note, tally.files, logs]).toEqual([false, { "too-large": 1 }, "too-large", 0, ["zz.db-too-large"]]);
+  });
+
+  test.skipIf(process.platform === "win32")("a busy store copied without its linked -wal is read, and skipped linked-wal", async () => {
+    const root = scratch();
+    const file = path.join(root, "s.db");
+    const w = new Database(file);
+    w.exec("CREATE TABLE t (a INTEGER)");
+    w.close();
+    const lock = new Database(file);
+    lock.exec("BEGIN EXCLUSIVE"); // a reader gets SQLITE_BUSY: openRo copies the store
+    writeFileSync(path.join(root, "elsewhere"), "not a wal");
+    symlinkSync(path.join(root, "elsewhere"), `${file}-wal`);
+    const tally = tallyOf();
+    try {
+      expect(await readStore(file, ctxFor({ tmp: root }), tally, "zz", () => {})).toBe(true);
+    } finally {
+      lock.exec("ROLLBACK");
+      lock.close();
+    }
+    expect([tally.files, tally.skipped]).toEqual([1, { "linked-wal": 1 }]);
   });
 
   test("a linked store counts the bytes of its target, not of the link", async () => {

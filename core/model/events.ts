@@ -32,6 +32,11 @@ import type {
  * - `SessionEv.parentId` (child → parent session) is the delegation link every tool with subagents fills.
  *   `ToolEv.delegateTo` (the delegating call → the child's session) exists only for Claude Code, and `EdgeEv`
  *   (parent → child thread) only for Codex's thread index.
+ *
+ * Orphan events. An event whose `sessionId` names no session in the store is an orphan: analysis counts it per kind and
+ * leaves it out of the per-session walk (lifetime counts may still take it). Claude Code's workflow-run totals are
+ * orphans by design: a `TotalsEv` per workflow run, keyed `claude-code:wf:<keyed hash of the run>`, names no session,
+ * since a workflow run has no transcript of its own (its agents' transcripts are sessions with `workflowId`).
  */
 
 /** What a prompt's text shows, computed in memory (`promptFeatures`). `chars`: the UTF-16 length of the trimmed prompt. */
@@ -57,8 +62,13 @@ export interface SessionEv extends Base { k: "session"; id: string; window: Wind
   background?: boolean; workflowId?: string; inRepo?: boolean; approval?: string; sandbox?: string;
   effort?: string;    // the session's reasoning effort level, when the tool records one per session (shape-guarded)
   mode?: "agent" | "chat" }
+/**
+ * One prompt. `projectKey`: the keyed hash of the project the prompt was typed in (the key a session of that project
+ * carries in `SessionEv.projectKey`), set when the source records the project per prompt; a prompt that names a session
+ * takes its project from the session.
+ */
 export interface PromptEv extends Base { k: "prompt"; ts: number; sessionId?: string; window: Window; origin: Origin; intent: Intent;
-  features: PromptFeatures; textHash: string; hasPaste?: boolean }
+  features: PromptFeatures; textHash: string; hasPaste?: boolean; projectKey?: string }
 
 /**
  * One tool call (or, for a patch, one file of it).
@@ -135,29 +145,39 @@ export interface MarkerEv extends Base { k: "marker"; ts: number; sessionId?: st
  * event) for the export allowlist and is never exported raw — except for `feature`, a feature of the CLI whose name is a
  * fixed token: `prompt-queue` (`uses`: times the input queue went from empty to non-empty, as the CLI counts them),
  * `hooks-disabled` (the settings turn every hook off, so none runs).
- * `firstSeen`: when the artifact appeared — its file or folder's birth time (ctime where the file system has none) by
- * stat, never opened, or an install time the tool records.
+ * `firstSeen`: when the artifact appeared — its file or folder's birth time by stat (absent where the file system
+ * records none, or it is implausible; never the change time), never opened, or an install time the tool records. It never counts as activity (spec §6.2: file times never
+ * make a day active).
+ * `projectKey`: the keyed hash of the project the entry belongs to (a per-project server, a project's own settings,
+ * hooks, skills or agents); absent for a user-level entry.
  */
 export interface ConfigEv extends Base { k: "config";
   kind: "skill" | "command" | "agent" | "plugin" | "hook" | "mcp-server" | "memory-file" | "instruction-file" | "profile" | "feature";
   name?: string; provenance: "authored" | "installed" | "bundled" | "unknown"; uses?: number; lastUsed?: number; checks?: CheckKind[];
-  firstSeen?: number }
+  firstSeen?: number; projectKey?: string }
 
 /**
- * A tool's own per-day totals. `zone`: the day's time zone — `utc`, or `local` (the scanning process's zone);
+ * A tool's own per-day totals. `zone`: the day's time zone — `utc`, `local` (the scanning process's zone), or `either`
+ * (the UTC date or the local date, depending on the release of the tool that wrote the entry: a store can hold both);
  * `unit`: what `count` counts — `prompts` typed at the prompt, or `messages` (every message of the day's sessions,
  * whoever wrote it). Days of different zones never match one to one; counts of different units never add up.
  */
-export interface DailyEv extends Base { k: "daily"; day: string; zone: "local" | "utc"; unit: "prompts" | "messages"; count: number;
+export interface DailyEv extends Base { k: "daily"; day: string; zone: "local" | "utc" | "either"; unit: "prompts" | "messages"; count: number;
   sessions?: number; toolCalls?: number; models?: Record<string, number> }
 export interface EdgeEv extends Base { k: "edge"; parentId: string; childId: string }
-export interface AnchorEv extends Base { k: "anchor"; kind: "cc-msg" | "cc-req"; ts: number; idTail: string }
+export interface AnchorEv extends Base { k: "anchor"; kind: "cc-msg" | "cc-req"; ts: number; idTail: string;
+  /** The session the event belongs to, when the reader knows it; scope rules treat the event like its session. */
+  sessionId?: string }
 export interface IdentityEv extends Base { k: "identity"; scope: "session" | "config"; hash: string; sessionId?: string }
-export interface FileFactEv extends Base { k: "file"; pathHash: string; bytes: number; mtime: number; birth?: number; ctime?: number; firstTs?: number; lastTs?: number }
+export interface FileFactEv extends Base { k: "file"; pathHash: string; bytes: number; mtime: number; birth?: number; ctime?: number; firstTs?: number; lastTs?: number;
+  /** The session the event belongs to, when the reader knows it; scope rules treat the event like its session. */
+  sessionId?: string }
 export interface RolloutFactEv extends Base { k: "codex-rollout"; threadId: string; uuidTs?: number; fileTs?: number }
 export interface ThreadRowEv extends Base { k: "codex-thread-row"; threadId: string; createdAt?: number }
 export interface RateLimitEv extends Base { k: "ratelimit"; ts: number; window: "primary" | "secondary"; windowMinutes?: number; usedPercent: number; resetsAt?: number;
-  bucket?: string }   // keyed hash of the provider's rate-limit bucket id, when the trace names one
+  bucket?: string;   // keyed hash of the provider's rate-limit bucket id, when the trace names one
+  /** The session the event belongs to, when the reader knows it; scope rules treat the event like its session. */
+  sessionId?: string }
 export interface CommitFactEv extends Base { k: "commit"; ts: number; aiLines?: number; humanLines?: number; repoKey?: string }
 
 /**

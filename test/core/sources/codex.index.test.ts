@@ -36,7 +36,7 @@ const tally = (xs: (string | undefined)[]) => xs.reduce<Record<string, number>>(
 const skipChmod = process.platform === "win32" || process.getuid?.() === 0;
 const MIN = 60_000;
 /** A path's birth time by stat, links followed; its ctime where the file system records none. */
-const born = (rel: string): number => { const st = statSync(path.join(h.env.home, rel)); return Math.floor(st.birthtimeMs > 0 ? st.birthtimeMs : st.ctimeMs); };
+const born = (rel: string): number | undefined => { const st = statSync(path.join(h.env.home, rel)); return st.birthtimeMs > 0 ? Math.floor(st.birthtimeMs) : undefined; };
 
 /**
  * What each SELECT may name, by the table it reads: the columns the thread reader is allowed to select (written out here,
@@ -221,9 +221,14 @@ describe("codex threads: thread index and turn history", () => {
       ["cli", "Claude Code", "peer", "cli"],
       [JSON.stringify({ subagent: "review" }), null, "subagent", "subagent"],
       [spawn("not-a-uuid", CANARY.project), "Claude Code", "subagent", "subagent"],
-      [CANARY.prompt, null, "human", "other"],
-      [JSON.stringify(["subagent"]), null, "human", "other"],
-      ["{not json", null, "human", "other"],
+      [CANARY.prompt, null, "system", "other"], // a source the CLI is not known to write: never a human
+      ["desktop", "Claude Code", "peer", "other"],
+      ["internal", null, "system", "internal"], // the CLI's own work
+      [JSON.stringify({ internal: CANARY.project }), null, "system", "internal"], // a known name holding data: its data never read
+      [JSON.stringify({ custom: CANARY.prompt }), null, "human", "custom"],
+      [JSON.stringify({ cli: 1, exec: 2 }), null, "system", "other"], // several keys
+      [JSON.stringify(["subagent"]), null, "system", "other"], // a shape the CLI is not known to write: never a human
+      ["{not json", null, "system", "other"],
     ];
     const ids = cases.map((_, i) => uuidV7(at - 1000, 0xd0 + i));
     writeStateDb(h, ".codex/state_5.sqlite", cases.map(([source, originator], i) => threadRow(ids[i]!, at + i * MIN, { source, originator })));
@@ -233,7 +238,7 @@ describe("codex threads: thread index and turn history", () => {
     expect(r.store.session(sidOf(ids[7]!))).toMatchObject({
       parentId: sidOf(keyedHash(r.salt, "not-a-uuid")), spawnDepth: 2, agentType: keyedHash(r.salt, CANARY.project),
     });
-    expect(covOf(r, "codex.threads").unknownTypes).toEqual({ "threads.source:shape": 2 });
+    expect(covOf(r, "codex.threads").unknownTypes).toEqual({ "threads.source:shape": 3, "threads.source:(other)": 2 });
     expectNoCanaries([r.store, r.coverage, r.warnings]);
   });
 
@@ -354,7 +359,7 @@ describe("codex threads: thread index and turn history", () => {
     const logs: string[] = [];
     let r: Result;
     try {
-      r = await scan({ env: h.env, plugins: [cxThreads], onLog: (level, code) => logs.push(`${level} ${code}`) });
+      r = await scan({ env: h.env, plugins: [cxThreads], onLog: (level, code) => { if (code !== "scan.gc") logs.push(`${level} ${code}`); } });
     } finally {
       release();
     }
