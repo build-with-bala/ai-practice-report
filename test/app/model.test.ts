@@ -8,6 +8,7 @@ import { coverage } from "../kit/events";
 import { fixtureHome, fixtureOf, reportFixture, type FixtureKind } from "../kit/report";
 import { scanResultOf } from "../kit/scanresult";
 import { synthStore } from "../kit/synth";
+import { withTz } from "../kit/tz";
 import { worstLoupe } from "../kit/viz";
 
 const strings = (v: unknown): string[] => (typeof v === "string" ? [v] : v !== null && typeof v === "object" ? Object.values(v).flatMap(strings) : []);
@@ -23,11 +24,8 @@ describe("the report model", () => {
     expect(reportFixture("expert").model).toEqual(expert.model);
     expect(JSON.parse(JSON.stringify(expert.model))).toEqual(expert.model);
     expect(finite(expert.model)).toBe(true);
-    const was = process.env.TZ;
-    try {
-      const [a, b] = ["Pacific/Auckland", "UTC"].map((tz) => { process.env.TZ = tz; return buildReportModel(expert.input); });
-      expect(a).toEqual(b!);
-    } finally { if (was === undefined) delete process.env.TZ; else process.env.TZ = was; }
+    const [a, b] = ["Pacific/Auckland", "UTC"].map((tz) => withTz(tz, () => buildReportModel(expert.input)));
+    expect(a).toEqual(b!);
   });
 
   test("the intermediate practice, in full", () => { expect(trimmed(reportFixture("intermediate").model)).toMatchSnapshot(); });

@@ -11,6 +11,7 @@ import type { ScanResult } from "../../core/index";
 import { findCanaries } from "../kit/canary";
 import { fixtureHome, fixtureOf, reportFixture, type FixtureKind } from "../kit/report";
 import { synthStore } from "../kit/synth";
+import { withTz } from "../kit/tz";
 import { CLEAN } from "../kit/viz";
 
 const KINDS: FixtureKind[] = ["novice", "intermediate", "expert", "empty", "lifetime-only", "repo-off"];
@@ -114,11 +115,8 @@ describe("what the report says", () => {
 });
 
 test("the same bytes twice, whatever the process's zone", () => {
-  const was = process.env.TZ;
-  try {
-    const [a, b] = ["Pacific/Auckland", "UTC"].map((tz) => { process.env.TZ = tz; return renderReport(intermediate); });
-    expect(a === b).toBe(true);
-  } finally { if (was === undefined) delete process.env.TZ; else process.env.TZ = was; }
+  const [a, b] = ["Pacific/Auckland", "UTC"].map((tz) => withTz(tz, () => renderReport(intermediate)));
+  expect(a === b).toBe(true);
 });
 
 test("the page of the intermediate practice", () => {
