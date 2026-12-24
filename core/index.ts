@@ -45,3 +45,6 @@ export { computeExhibits } from "./exhibits/index";
 export type * from "./exhibits/types";
 export { renderKit } from "./viz/index";
 export type * from "./viz/types";
+// the unsigned bundle a person exports for an employer
+export { isSelfReported, selfReportedBundle } from "./privacy/bundle";
+export type { SelfReportedBundle } from "./privacy/bundle";
