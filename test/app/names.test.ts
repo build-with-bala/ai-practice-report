@@ -7,7 +7,7 @@ import { config, prompt, session } from "../kit/events";
 import { scanResultOf } from "../kit/scanresult";
 
 const T0 = Date.UTC(2026, 5, 1);
-const HOME = "/Users/x";
+const HOME = "/homes/dev";
 const O = { anonymize: false, home: HOME, platform: "darwin" as const };
 const facts = (repoKey: string, projectKeys: string[], over: Partial<RepoFacts> = {}): RepoFacts => ({
   repoKey, projectKeys, identity: true, commits: [], commitsTruncated: false, fileLists: true, instructions: { files: [], namesChecks: [], touched: 0 },
@@ -28,7 +28,7 @@ const named = (cwds: string[], anonymize = false): string[] => {
 describe("project names", () => {
   test("the folder's own name, never its path; the home folder is ~", () => {
     expect(named([CANARY.path, HOME, "/", `${HOME}/a/<img src=x onerror=alert(1)>`])).toEqual(["AcmeSecretProject", "~", expect.stringMatching(/^P-/), "<img src=x onerror=alert(1)>"]);
-    expect(named([`${HOME}/clients/one/`]).join()).not.toMatch(/[/\\]|Users/);
+    expect(named([`${HOME}/clients/one/`]).join()).not.toMatch(/[/\\]|homes/);
   });
   test("two folders of one name take their labels", () => {
     const [a, b, c] = named(["/w/web", "/v/web", "/v/api"]);
@@ -43,7 +43,7 @@ describe("project names", () => {
   });
   test("a Windows path", () => {
     const { raw, a } = world(["C:\\work\\Acme"]);
-    expect(Object.values(buildNames(raw, a, { ...O, home: "C:\\Users\\x", platform: "win32" }).projects)).toEqual(["Acme"]);
+    expect(Object.values(buildNames(raw, a, { ...O, home: "D:\\homes\\dev", platform: "win32" }).projects)).toEqual(["Acme"]);
   });
   test("anonymized: labels only", () => {
     expect(named(["/w/web", HOME], true).every((n) => /^P-[0-9A-F]+$/.test(n))).toBe(true);
