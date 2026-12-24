@@ -43,3 +43,5 @@ export { modelExportId } from "./privacy/allowlists";
 // ── the report app: exhibit data beyond `Analysis`
 export { computeExhibits } from "./exhibits/index";
 export type * from "./exhibits/types";
+export { renderKit } from "./viz/index";
+export type * from "./viz/types";
