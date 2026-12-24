@@ -2063,8 +2063,9 @@ exports[`the page of the intermediate practice 1`] = `
 </table>
 </div>
 </details>
+<div data-print="skip">
 <h3 class="rp-h3 tag">Sources, one by one</h3>
-<details class="rp-more" data-print="skip">
+<details class="rp-more">
 <summary class="t-mono-14">Claude Code: claude-code.transcripts, ok</summary>
 <h4 class="tag">Reads</h4>
 <ul class="rp-list t-mono-14">
@@ -2082,7 +2083,7 @@ exports[`the page of the intermediate practice 1`] = `
 <li>&lt;session&gt;/tool-results/, &lt;session&gt;/workflows/scripts/, subagents/workflows/wf_*/journal.jsonl</li>
 </ul>
 </details>
-<details class="rp-more" data-print="skip">
+<details class="rp-more">
 <summary class="t-mono-14">Claude Code: claude-code.history, ok</summary>
 <h4 class="tag">Reads</h4>
 <ul class="rp-list t-mono-14">
@@ -2095,7 +2096,7 @@ exports[`the page of the intermediate practice 1`] = `
 <li>project (the working directory of each prompt) is never kept: only its keyed hash, the key its sessions carry</li>
 </ul>
 </details>
-<details class="rp-more" data-print="skip">
+<details class="rp-more">
 <summary class="t-mono-14">Claude Code: claude-code.stats, not read</summary>
 <h4 class="tag">Reads</h4>
 <ul class="rp-list t-mono-14">
@@ -2106,7 +2107,7 @@ exports[`the page of the intermediate practice 1`] = `
 <li>longestSession, modelUsage, hourCounts, firstSessionDate and the totals are parsed with the file and dropped</li>
 </ul>
 </details>
-<details class="rp-more" data-print="skip">
+<details class="rp-more">
 <summary class="t-mono-14">Claude Code: claude-code.config, ok</summary>
 <h4 class="tag">Reads</h4>
 <ul class="rp-list t-mono-14">
@@ -2124,7 +2125,7 @@ exports[`the page of the intermediate practice 1`] = `
 <li>hook command text, skill, command, agent and memory file contents</li>
 </ul>
 </details>
-<details class="rp-more" data-print="skip">
+<details class="rp-more">
 <summary class="t-mono-14">Codex: codex.rollouts, not read</summary>
 <h4 class="tag">Reads</h4>
 <ul class="rp-list t-mono-14">
@@ -2138,7 +2139,7 @@ exports[`the page of the intermediate practice 1`] = `
 <li>base instructions, AGENTS.md and environment context, agent nicknames and paths, git remotes and commit hashes are parsed in memory and never kept</li>
 </ul>
 </details>
-<details class="rp-more" data-print="skip">
+<details class="rp-more">
 <summary class="t-mono-14">Codex: codex.threads, not read</summary>
 <h4 class="tag">Reads</h4>
 <ul class="rp-list t-mono-14">
@@ -2153,7 +2154,7 @@ exports[`the page of the intermediate practice 1`] = `
 <li>thread_items (message, command and output JSON), thread_turns.error_json and every other table and store (logs, goals, memories, queue)</li>
 </ul>
 </details>
-<details class="rp-more" data-print="skip">
+<details class="rp-more">
 <summary class="t-mono-14">Codex: codex.history, not read</summary>
 <h4 class="tag">Reads</h4>
 <ul class="rp-list t-mono-14">
@@ -2164,7 +2165,7 @@ exports[`the page of the intermediate practice 1`] = `
 <li>prompt text is parsed in memory for intent, features and a keyed hash, and never kept</li>
 </ul>
 </details>
-<details class="rp-more" data-print="skip">
+<details class="rp-more">
 <summary class="t-mono-14">Codex: codex.config, not read</summary>
 <h4 class="tag">Reads</h4>
 <ul class="rp-list t-mono-14">
@@ -2179,7 +2180,7 @@ exports[`the page of the intermediate practice 1`] = `
 <li>skill, plugin and memory file contents; bundled skills (skills/.system); config.toml backups</li>
 </ul>
 </details>
-<details class="rp-more" data-print="skip">
+<details class="rp-more">
 <summary class="t-mono-14">Copilot: copilot.vscode, not read</summary>
 <h4 class="tag">Reads</h4>
 <ul class="rp-list t-mono-14">
@@ -2199,7 +2200,7 @@ exports[`the page of the intermediate practice 1`] = `
 <li>the extension&#39;s transcript copies (&lt;workspace&gt;/GitHub.copilot-chat/transcripts/)</li>
 </ul>
 </details>
-<details class="rp-more" data-print="skip">
+<details class="rp-more">
 <summary class="t-mono-14">Copilot: copilot.cli, not read</summary>
 <h4 class="tag">Reads</h4>
 <ul class="rp-list t-mono-14">
@@ -2213,7 +2214,7 @@ exports[`the page of the intermediate practice 1`] = `
 <li>&lt;home&gt;/.copilot/config.json, logs/, ide/ and any credential store</li>
 </ul>
 </details>
-<details class="rp-more" data-print="skip">
+<details class="rp-more">
 <summary class="t-mono-14">Copilot: copilot.jetbrains, not read</summary>
 <h4 class="tag">Reads</h4>
 <ul class="rp-list t-mono-14">
@@ -2225,7 +2226,7 @@ exports[`the page of the intermediate practice 1`] = `
 <li>the contents of the Nitrite chat stores</li>
 </ul>
 </details>
-<details class="rp-more" data-print="skip">
+<details class="rp-more">
 <summary class="t-mono-14">Cursor: cursor.ide, not read</summary>
 <h4 class="tag">Reads</h4>
 <ul class="rp-list t-mono-14">
@@ -2241,7 +2242,7 @@ exports[`the page of the intermediate practice 1`] = `
 <li>every other key family of cursorDiskKV (agentKv, checkpointId, codeBlockDiff, messageRequestContext, …) and the composerHeaders table</li>
 </ul>
 </details>
-<details class="rp-more" data-print="skip">
+<details class="rp-more">
 <summary class="t-mono-14">Cursor: cursor.tracking, not read</summary>
 <h4 class="tag">Reads</h4>
 <ul class="rp-list t-mono-14">
@@ -2253,7 +2254,7 @@ exports[`the page of the intermediate practice 1`] = `
 <li>ai_code_hashes, tracked_file_content (file contents), ai_deleted_files, conversation_summaries (titles, summaries) and tracking_state</li>
 </ul>
 </details>
-<details class="rp-more" data-print="skip">
+<details class="rp-more">
 <summary class="t-mono-14">Cursor: cursor.agent-cli, not read</summary>
 <h4 class="tag">Reads</h4>
 <ul class="rp-list t-mono-14">
@@ -2266,7 +2267,7 @@ exports[`the page of the intermediate practice 1`] = `
 <li>the chat stores&#39; meta table (it holds a blob encryption key), prompt_history.json, cli-config.json, mcp.json, plans, skills and every other file under ~/.cursor</li>
 </ul>
 </details>
-<details class="rp-more" data-print="skip">
+<details class="rp-more">
 <summary class="t-mono-14">Antigravity: antigravity.cli, not read</summary>
 <h4 class="tag">Reads</h4>
 <ul class="rp-list t-mono-14">
@@ -2283,7 +2284,7 @@ exports[`the page of the intermediate practice 1`] = `
 <li>transcript_full.jsonl and every other file under brain/ (chunks, steps, messages, media, tasks, scratch, uploads); settings.json, the state and summary .pb/.pbtxt files, log/, cache/, annotations/, implicit/, knowledge/, presence/, plugin_data/</li>
 </ul>
 </details>
-<details class="rp-more" data-print="skip">
+<details class="rp-more">
 <summary class="t-mono-14">Antigravity: antigravity.history, not read</summary>
 <h4 class="tag">Reads</h4>
 <ul class="rp-list t-mono-14">
@@ -2294,7 +2295,7 @@ exports[`the page of the intermediate practice 1`] = `
 <li>display text is parsed in memory for intent, features and a keyed hash, and never kept; the workspace paths are never kept, only their keyed project hashes</li>
 </ul>
 </details>
-<details class="rp-more" data-print="skip">
+<details class="rp-more">
 <summary class="t-mono-14">Antigravity: antigravity.ide, not read</summary>
 <h4 class="tag">Reads</h4>
 <ul class="rp-list t-mono-14">
@@ -2307,7 +2308,7 @@ exports[`the page of the intermediate practice 1`] = `
 <li>state.vscdb.backup, storage.json and workspaceStorage/</li>
 </ul>
 </details>
-<details class="rp-more" data-print="skip">
+<details class="rp-more">
 <summary class="t-mono-14">Antigravity: antigravity.brain, not read</summary>
 <h4 class="tag">Reads</h4>
 <ul class="rp-list t-mono-14">
@@ -2318,6 +2319,7 @@ exports[`the page of the intermediate practice 1`] = `
 <li>the plan artifacts&#39; contents (the files are never opened) and every other file under brain/</li>
 </ul>
 </details>
+</div>
 <h3 class="rp-h3 tag">Build</h3>
 <p class="t-mono-14">version 1.0.0-dev · core 1.0.0-dev · reference v0 · 40 resamples · seed 24301 · time zone UTC</p>
 <p class="t-serif-16">This page makes no requests; its own policy forbids them:</p>

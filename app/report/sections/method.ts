@@ -8,7 +8,7 @@ const more = (summary: string, html: string, o: { skip?: boolean } = {}): string
   `<details class="rp-more"${o.skip ? ' data-print="skip"' : ""}><summary class="t-mono-14">${esc(summary)}</summary>${html}</details>`;
 
 function sources(rows: MethodModel["sources"]): string {
-  return rows.map((s) => more(`${TOOL_LABEL[s.tool]}: ${s.source}, ${s.status}`, `<h4 class="tag">Reads</h4>${list(s.reads, "rp-list t-mono-14")}<h4 class="tag">Never keeps or never reads</h4>${list(s.neverReads, "rp-list t-mono-14")}`, { skip: true })).join("");
+  return rows.map((s) => more(`${TOOL_LABEL[s.tool]}: ${s.source}, ${s.status}`, `<h4 class="tag">Reads</h4>${list(s.reads, "rp-list t-mono-14")}<h4 class="tag">Never keeps or never reads</h4>${list(s.neverReads, "rp-list t-mono-14")}`)).join("");
 }
 
 /** How every number was made, what was read, and what was promised. */
@@ -22,7 +22,7 @@ export function method(m: ReportModel, csp: string): string {
     + h3("Limits") + list(x.limits)
     + more("Reference v0, component by component", table([{ head: "Component" }, { head: "Dimension" }, { head: "Transform" }, { head: "p50", num: true }, { head: "p90", num: true }, { head: "Why these values" }],
       x.reference.map((r) => [r.label, DIMENSION_LABEL[r.dimension], r.transform, r.p50, r.p90, r.rationale])))
-    + h3("Sources, one by one") + sources(x.sources)
+    + `<div data-print="skip">${h3("Sources, one by one")}${sources(x.sources)}</div>`
     + h3("Build") + p(`version ${b.version} · core ${b.core} · reference ${b.reference} · ${b.bootstrap} resamples · seed ${b.seed} · time zone ${b.timeZone}`, "t-mono-14")
     + p("This page makes no requests; its own policy forbids them:", "t-serif-16") + `<p class="t-mono-14 rp-break"><code>${esc(csp)}</code></p>`
     + h3("Typefaces") + x.fonts.map((f) => p(`${f.family}: ${f.copyright}, ${f.license}`, "t-mono-14 rp-break") + `<details class="rp-more" data-print="skip"${attr("data-license", f.family)}><summary class="t-mono-14">License text</summary><pre class="rp-pre">${esc(f.text)}</pre></details>`).join(""));
