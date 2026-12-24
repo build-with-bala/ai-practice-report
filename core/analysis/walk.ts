@@ -84,7 +84,7 @@ const HEALTHY_MIN_WORDS = 4;
 const HEALTHY_MAX_SIM = 0.6;
 const BRIEF_INTENTS: ReadonlySet<Intent> = new Set<Intent>(["spec", "question"]);
 /** The intents the classifier recognises by a prompt's opening words (English): the corrected-brief rate rests on them. */
-const OPENER_INTENTS: ReadonlySet<Intent> = new Set<Intent>(["correction", "redirect", "continuation", "ack"]);
+export const OPENER_INTENTS: ReadonlySet<Intent> = new Set<Intent>(["correction", "redirect", "continuation", "ack"]);
 
 /** Walk rule 2: a tool call that does work on the task — not `meta`, and neither denied nor cancelled. */
 export function isAction(e: ToolEv): boolean {

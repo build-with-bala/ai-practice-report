@@ -1,7 +1,9 @@
 import type { ToolId } from "../model/ids";
+import type { ScanResult } from "../scan";
 import { keyedHash } from "../text/hash";
 import { dayKey, isoWeek } from "./activity";
-import { isTopLevel, type SessionTable } from "./types";
+import { checkExclusions, ExclusionError } from "./exclusions";
+import { isTopLevel, type Exclusions, type SessionTable } from "./types";
 
 /**
  * One project (a projectKey of kept rows): `sessions` = its top-level kept sessions (`isTopLevel`, no host copy);
@@ -44,6 +46,28 @@ export function projectLabels(salt: Uint8Array, keys: Iterable<string>,
     if (left.length === 0) return out;
   }
   throw new RangeError("projectLabels: two project keys share a label at 16 hex digits");
+}
+
+/**
+ * The labels of every project key of the store (sessions, prompts, config entries), so a label names the same project
+ * whatever is excluded, and the exclusions with each project entry, a label (letter case ignored) or a key, resolved to
+ * its key. Throws `ExclusionError` on exclusions `checkExclusions` refuses, or a project that matches nothing.
+ */
+export function resolveExclusions(raw: ScanResult, given: Exclusions | undefined): { labels: Map<string, string>; exclude: Exclusions } {
+  const keys: string[] = [];
+  for (const k of ["session", "prompt", "config"] as const) for (const e of raw.store.all(k)) if (e.projectKey !== undefined) keys.push(e.projectKey);
+  const labels = projectLabels(raw.salt, keys);
+  const keyOf = new Map<string, string>();
+  for (const [key, label] of labels) keyOf.set(label.toUpperCase(), key);
+  const resolve = (entry: string): string => {
+    if (labels.has(entry)) return entry;
+    const key = keyOf.get(entry.toUpperCase());
+    if (key === undefined) throw new ExclusionError("projects", "matches no project label or key", entry);
+    return key;
+  };
+  checkExclusions(given);
+  const ex = given ?? {};
+  return { labels, exclude: { ...ex, ...(ex.projects ? { projects: ex.projects.map(resolve) } : {}) } };
 }
 
 /**
