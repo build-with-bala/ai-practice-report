@@ -40,3 +40,11 @@ export type { Exclusions, SessionRow, SessionTable } from "./analysis/types";
 export { isAction } from "./analysis/walk";
 export { childType } from "./analysis/tiers";
 export { modelExportId } from "./privacy/allowlists";
+// ── the report app: exhibit data beyond `Analysis`
+export { computeExhibits } from "./exhibits/index";
+export type * from "./exhibits/types";
+export { renderKit } from "./viz/index";
+export type * from "./viz/types";
+// the unsigned bundle a person exports for an employer
+export { isSelfReported, selfReportedBundle } from "./privacy/bundle";
+export type { SelfReportedBundle } from "./privacy/bundle";

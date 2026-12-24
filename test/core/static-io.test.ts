@@ -33,6 +33,8 @@ const PROCESS_MEMBERS = ["env", "platform"];
 /** The constructs an exemption may allow, by name. */
 const CONSTRUCTS: Readonly<Record<string, RegExp>> = {
   "Bun.spawn": /\bBun\s*(?:\?\.|\.)\s*spawn\b/,
+  // a font or license file in the importing file's own fonts/ folder, as a path (woff2) or as text (OFL-*.txt)
+  "font-asset": /\bfrom\s*"\.\/fonts\/(?:[a-z0-9-]+\.woff2"\s*with\s*\{\s*type:\s*"file"|OFL-[A-Za-z]+\.txt"\s*with\s*\{\s*type:\s*"text")\s*\}/,
 };
 /** The exemptions: one file, the one construct it may hold, and why; every rule still applies to the rest of the file. */
 const EXEMPT: readonly Exemption[] = [
@@ -42,6 +44,11 @@ const EXEMPT: readonly Exemption[] = [
       "with a timeout, an output cap and abort; git started by its absolute path on PATH, never from the repo folder; no stdin, no prompt, " +
       "no pager; no transport at all (protocol.allow=never, GIT_ALLOW_PROTOCOL=none) and no lazy fetch, so no fetch whatever the repo " +
       "config says; and repo config that would run a program (fsmonitor, signature checks) overridden",
+  },
+  {
+    file: "core/viz/fonts.ts", construct: "font-asset",
+    why: "the committed fonts and their licenses, pinned by size and SHA-256 (core/viz/fonts/manifest.ts): static imports, so a " +
+      "compiled binary carries them; their bytes are read through core/io's readAsset only",
   },
 ];
 
@@ -290,6 +297,12 @@ describe("static I/O rule: deny by default", () => {
     expect(violations("core/git/run.ts", "Bun.file(p)", runner)).toEqual(["core/git/run.ts: Bun: Bun"]);
     expect(violations("core/git/other.ts", "Bun.spawn(['git'])", runner)).toEqual(["core/git/other.ts: Bun: Bun", "core/git/other.ts: Bun.spawn: Bun.spawn"]);
     for (const e of EXEMPT) expect([e.file, FILES.includes(e.file), Object.hasOwn(CONSTRUCTS, e.construct), e.why !== ""]).toEqual([e.file, true, true, true]);
+    // the fonts exemption reaches the fonts folder beside the file only, by static import, and with the two known loaders
+    const font = (spec: string, type: string): string[] => violations("core/viz/fonts.ts", `import f from "${spec}" with { type: "${type}" };`);
+    expect([font("./fonts/mono.woff2", "file"), font("./fonts/OFL-Mono.txt", "text")]).toEqual([[], []]);
+    for (const [spec, type] of [["../fonts/mono.woff2", "file"], ["./fonts/../../x.woff2", "file"], ["./fonts/mono.woff2", "text"], ["./fonts/x.db", "file"],
+      ["./fonts/mono.woff2", "sqlite"], ["./fonts/notes.txt", "text"], ["/etc/x.woff2", "file"]] as const) expect(font(spec, type)).not.toEqual([]);
+    expect(violations("core/viz/other.ts", 'import f from "./fonts/mono.woff2" with { type: "file" };')).not.toEqual([]);
     // the git runner is the only file that spawns
     const spawning = FILES.filter((f) => CONSTRUCTS["Bun.spawn"]!.test(readFileSync(path.join(ROOT, f), "utf8")));
     expect(spawning).toEqual(["core/git/run.ts"]);

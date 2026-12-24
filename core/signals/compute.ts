@@ -93,7 +93,7 @@ export const MIN_LANDED = 5;
  */
 export const LEXICON_MIN_PROMPTS = 200;
 export const LEXICON_MIN_SHARE = 0.01;
-const lexiconFits = (prompts: number, openers: number): boolean => prompts < LEXICON_MIN_PROMPTS || openers >= LEXICON_MIN_SHARE * prompts;
+export const lexiconFits = (prompts: number, openers: number): boolean => prompts < LEXICON_MIN_PROMPTS || openers >= LEXICON_MIN_SHARE * prompts;
 /** A metric under its minimum n: null with `no-data` (the data could hold it, there is too little of it). */
 const minimum = (m: Metric, min: number): Metric => {
   if (m.n >= min || m.value === null) return m;

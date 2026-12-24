@@ -1,8 +1,8 @@
 import pkg from "../package.json" with { type: "json" };
 import { exposure, type Exposure } from "./analysis/exposure";
-import { projectLabels, projects, type ProjectSummary } from "./analysis/labels";
+import { projects, resolveExclusions, type ProjectSummary } from "./analysis/labels";
 import { panels, type ConfigPanel, type CoveragePanel, type DayParts, type RiskPosture, type Stack } from "./analysis/panels";
-import { checkExclusions, ExclusionError } from "./analysis/exclusions";
+import { ExclusionError } from "./analysis/exclusions";
 import { identityHashes } from "./analysis/scope";
 import { buildSessionTable } from "./analysis/sessions";
 import { buildSessionStats } from "./analysis/walk";
@@ -100,22 +100,8 @@ export function analyze(raw: ScanResult, o: AnalyzeOptions = {}): Analysis {
   const timeZone = o.timeZone ?? Intl.DateTimeFormat().resolvedOptions().timeZone;
   const ref = loadReference(reference);
 
-  // labels over every project key of the store (sessions, prompts, config entries), so a label names the same project
-  // whatever is excluded, and an exclusion may name any of them
-  const keys: string[] = [];
-  for (const k of ["session", "prompt", "config"] as const) for (const e of raw.store.all(k)) if (e.projectKey !== undefined) keys.push(e.projectKey);
-  const labels = projectLabels(raw.salt, keys);
-  const keyOf = new Map<string, string>();
-  for (const [key, label] of labels) keyOf.set(label.toUpperCase(), key);
-  const resolve = (entry: string): string => {
-    if (labels.has(entry)) return entry;
-    const key = keyOf.get(entry.toUpperCase());
-    if (key === undefined) throw new ExclusionError("projects", "matches no project label or key", entry);
-    return key;
-  };
-  checkExclusions(o.exclude);
-  const ex = o.exclude ?? {};
-  const exclude = { ...ex, ...(ex.projects ? { projects: ex.projects.map(resolve) } : {}) };
+  // labels over every project key of the store, so a label names the same project whatever is excluded
+  const { labels, exclude } = resolveExclusions(raw, o.exclude);
 
   const t = buildSessionTable(raw, { timeZone, exclude });
   const stats = buildSessionStats(t, raw.store, raw.repos, { timeZone });

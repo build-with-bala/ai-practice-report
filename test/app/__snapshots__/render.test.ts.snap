@@ -1,0 +1,2353 @@
+// Bun Snapshot v1, https://bun.sh/docs/test/snapshots
+
+exports[`the page of the intermediate practice 1`] = `
+"<body>
+<svg class="kit-defs" aria-hidden="true" focusable="false">
+<defs>
+<pattern id="kit-hatch" width="4" height="4" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">
+<line class="kit-hatch-line" x1="0" y1="0" x2="0" y2="4"/>
+</pattern>
+</defs>
+</svg>
+<a class="skip-link" href="#you">Skip to the report</a>
+<div class="page">
+<header class="masthead">
+<p class="t-disp-20">AI practice report</p>
+<p class="t-mono-12 c-faint">No. FF41-AD54 · 16 Nov 2026 · v1.0.0-dev</p>
+<div class="kit-controls">
+<button type="button" data-kit-theme="" aria-pressed="false">
+<svg class="icon" viewBox="0 0 12 12" width="12" height="12" aria-hidden="true" focusable="false">
+<path d="M6 1.5a4.5 4.5 0 1 1 0 9 4.5 4.5 0 1 1 0-9zM6 3a3 3 0 1 0 0 6 3 3 0 1 0 0-6zM6 3a3 3 0 0 0 0 6z" fill-rule="evenodd"/>
+</svg>Paper</button>
+<button type="button" data-kit-print="">
+<svg class="icon" viewBox="0 0 12 12" width="12" height="12" aria-hidden="true" focusable="false">
+<path d="M3 1h6v3H3zM1 4.5h10V9H9.5V7h-7v2H1zM3 7.5h6V11H3z"/>
+</svg>Print</button>
+</div>
+</header>
+<nav class="chapter-bar" aria-label="Chapters">
+<ol>
+<li>
+<a href="#you">You</a>
+</li>
+<li>
+<a href="#upgrades">Upgrades</a>
+</li>
+<li>
+<a href="#exhibits">Exhibits</a>
+</li>
+<li>
+<a href="#health">Data health</a>
+</li>
+<li>
+<a href="#share">Share</a>
+</li>
+<li>
+<a href="#method">Method</a>
+</li>
+</ol>
+</nav>
+<div class="layout">
+<nav class="rail" aria-label="Contents">
+<ol>
+<li>
+<a href="#you">You</a>
+</li>
+<li>
+<a href="#upgrades">Upgrades</a>
+</li>
+<li>
+<a href="#exhibits">Exhibits</a>
+</li>
+<li>
+<a href="#health">Data health</a>
+</li>
+<li>
+<a href="#share">Share</a>
+</li>
+<li>
+<a href="#method">Method</a>
+</li>
+</ol>
+</nav>
+<main>
+<section class="chapter" id="you" aria-labelledby="you-h">
+<div class="rp-you">
+<div class="rp-you__text">
+<h1 class="t-disp-44" id="you-h">Your practice</h1>
+<p class="rp-roles">
+<span class="tag">Reads as</span> <span class="t-mono-16">Frontend</span>
+</p>
+<p class="t-serif-20 rp-verdict">Your practice is still taking shape: the upgrades below are where the evidence points.</p>
+<p class="rp-evidence">
+<span class="tag">DETAIL</span> <span class="t-mono-14">108 sessions · 528 typed turns · 66 subagent runs · Aug–Nov 2026</span>
+</p>
+<p class="rp-evidence">
+<span class="tag">LIFE</span> <span class="t-mono-14">3 months · 1 tool (1 active) · 12 active weeks</span>
+</p>
+</div>
+<div class="rp-you__seal">
+<div class="seal">
+<svg class="seal--struck" viewBox="0 0 192 192" width="192" height="192" role="img" aria-label="DEVELOPING, 50">
+<defs>
+<path id="report-seal-ringtop" d="M24.45 137.31A82.62 82.62 0 1 1 167.55 137.31"/>
+<path id="report-seal-ringbottom" d="M16.86 141.69A91.38 91.38 0 0 0 175.14 141.69"/>
+</defs>
+<circle class="seal-disc" cx="96" cy="96" r="80"/>
+<circle class="seal-ring" cx="96" cy="96" r="94" stroke-width="1.5"/>
+<circle class="seal-ring" cx="96" cy="96" r="80" stroke-width="0.75"/>
+<text class="seal-ringtext" text-anchor="middle">
+<textPath href="#report-seal-ringtop" startOffset="50%">AI practice report · No. FF41-AD54</textPath>
+</text>
+<text class="seal-ringtext" text-anchor="middle">
+<textPath href="#report-seal-ringbottom" startOffset="50%">16 Nov 2026</textPath>
+</text>
+<text class="seal-text t-mono-64" x="96" y="111" text-anchor="middle">50</text>
+<text class="seal-text seal-band t-mono-16" x="96" y="137" text-anchor="middle">DEVELOPING</text>
+</svg>
+<div class="seal__meta">
+<span class="t-mono-14 seal__interval">[47–53]</span>
+<span class="t-mono-12">7/7 dimensions</span>
+</div>
+</div>
+</div>
+</div>
+<h3 class="rp-h3 tag">Practice profile</h3>
+<p class="ledger-legend">
+<span>
+<svg class="icon" viewBox="0 0 12 12" width="12" height="12" aria-hidden="true" focusable="false">
+<path class="m-solid" d="M6 1L11 6L6 11L1 6Z"/>
+</svg>score</span>
+<span>
+<svg class="icon" viewBox="0 0 12 12" width="12" height="12" aria-hidden="true" focusable="false">
+<path class="m-hollow" d="M6 1.75L10.25 6L6 10.25L1.75 6Z"/>
+</svg>score, thin evidence</span>
+<span>
+<svg class="icon" viewBox="0 0 12 12" width="12" height="12" aria-hidden="true" focusable="false">
+<path class="m-solid m-stroke" stroke-width="1.5" d="M1 6H11M1 3V9M11 3V9"/>
+</svg>interval</span>
+<span>
+<svg class="icon" viewBox="0 0 12 12" width="12" height="12" aria-hidden="true" focusable="false">
+<path class="m-solid" d="M3 2L11 6L3 10Z"/>
+</svg>open tail</span>
+<span>
+<svg class="icon" viewBox="0 0 12 12" width="12" height="12" aria-hidden="true" focusable="false">
+<path class="m-ref" d="M6 0V12"/>
+</svg>reference v0 median</span>
+<span>
+<svg class="icon" viewBox="0 0 12 12" width="12" height="12" aria-hidden="true" focusable="false">
+<rect class="m-hatch" x="0" y="3" width="12" height="6"/>
+</svg>not scored</span>
+<span>
+<svg viewBox="0 0 30 8" width="30" height="8" aria-hidden="true" focusable="false">
+<path class="m-solid" d="M1 4a3 3 0 1 0 6 0a3 3 0 1 0-6 0M12 4a3 3 0 1 0 6 0a3 3 0 1 0-6 0"/>
+<path class="m-axis" d="M23.5 4a2.5 2.5 0 1 0 5 0a2.5 2.5 0 1 0-5 0"/>
+</svg>confidence</span>
+</p>
+<div class="ledger">
+<section class="ledger-group">
+<h3 class="tag">Working with agents</h3>
+<details class="ledger-row" id="ledger-leverage">
+<summary aria-label="Leverage 50, interval 50 to 52, medium confidence">
+<span class="ledger-row__label t-mono-14">Leverage</span>
+<span class="ledger-row__rule">
+<svg viewBox="0 0 400 24" aria-hidden="true" focusable="false">
+<path class="m-axis" d="M8 12H392M8 9V15M104 9V15M200 9V15M296 9V15M392 9V15"/>
+<path class="m-ref" d="M200 4V20"/>
+<path class="m-solid m-stroke" stroke-width="2" d="M200 12H207.68M200 8V16M207.68 8V16"/>
+<path class="m-solid" d="M200 7L205 12L200 17L195 12Z"/>
+</svg>
+</span>
+<span class="ledger-row__value">
+<span class="t-mono-16">50</span> <span class="t-mono-14 ledger-row__interval">[50–52]</span>
+</span>
+<span class="ledger-row__dots">
+<svg viewBox="0 0 30 8" width="30" height="8" role="img" aria-label="medium confidence" focusable="false">
+<path class="m-solid" d="M1 4a3 3 0 1 0 6 0a3 3 0 1 0-6 0M12 4a3 3 0 1 0 6 0a3 3 0 1 0-6 0"/>
+<path class="m-axis" d="M23.5 4a2.5 2.5 0 1 0 5 0a2.5 2.5 0 1 0-5 0"/>
+</svg>
+</span>
+<span class="ledger-row__window tag">Detail</span>
+</summary>
+<div class="ledger-components">
+<table>
+<thead>
+<tr>
+<th>Component</th>
+<th class="num">Weight</th>
+<th class="num">Value</th>
+<th class="num">z</th>
+<th class="num">n</th>
+<th>Evidence</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Sticky work per turn</td>
+<td class="num" data-label="weight">60%</td>
+<td class="num">2.53</td>
+<td class="num" data-label="z">+0.02</td>
+<td class="num" data-label="n">528</td>
+<td>
+<button type="button" class="cite" data-cite="ex-a" aria-pressed="false">Ex. A</button>
+</td>
+</tr>
+<tr>
+<td>Longest successful runs</td>
+<td class="num" data-label="weight">40%</td>
+<td class="num">15</td>
+<td class="num" data-label="z">0.00</td>
+<td class="num" data-label="n">423</td>
+<td>
+<button type="button" class="cite" data-cite="ex-a" aria-pressed="false">Ex. A</button>
+</td>
+</tr>
+</tbody>
+</table>
+</div>
+</details>
+<details class="ledger-row" id="ledger-orchestration">
+<summary aria-label="Orchestration 50, interval 47 to 52, medium confidence">
+<span class="ledger-row__label t-mono-14">Orchestration</span>
+<span class="ledger-row__rule">
+<svg viewBox="0 0 400 24" aria-hidden="true" focusable="false">
+<path class="m-axis" d="M8 12H392M8 9V15M104 9V15M200 9V15M296 9V15M392 9V15"/>
+<path class="m-ref" d="M200 4V20"/>
+<path class="m-solid m-stroke" stroke-width="2" d="M188.48 12H207.68M188.48 8V16M207.68 8V16"/>
+<path class="m-solid" d="M200 7L205 12L200 17L195 12Z"/>
+</svg>
+</span>
+<span class="ledger-row__value">
+<span class="t-mono-16">50</span> <span class="t-mono-14 ledger-row__interval">[47–52]</span>
+</span>
+<span class="ledger-row__dots">
+<svg viewBox="0 0 30 8" width="30" height="8" role="img" aria-label="medium confidence" focusable="false">
+<path class="m-solid" d="M1 4a3 3 0 1 0 6 0a3 3 0 1 0-6 0M12 4a3 3 0 1 0 6 0a3 3 0 1 0-6 0"/>
+<path class="m-axis" d="M23.5 4a2.5 2.5 0 1 0 5 0a2.5 2.5 0 1 0-5 0"/>
+</svg>
+</span>
+<span class="ledger-row__window tag">Detail</span>
+</summary>
+<div class="ledger-components">
+<table>
+<thead>
+<tr>
+<th>Component</th>
+<th class="num">Weight</th>
+<th class="num">Value</th>
+<th class="num">z</th>
+<th class="num">n</th>
+<th>Evidence</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Parallel sessions</td>
+<td class="num" data-label="weight">35%</td>
+<td class="num">10%</td>
+<td class="num" data-label="z">+0.01</td>
+<td class="num" data-label="n">132</td>
+<td>
+<button type="button" class="cite" data-cite="ex-a" aria-pressed="false">Ex. A</button>
+</td>
+</tr>
+<tr>
+<td>Subagents per episode</td>
+<td class="num" data-label="weight">30%</td>
+<td class="num">0.5</td>
+<td class="num" data-label="z">0.00</td>
+<td class="num" data-label="n">132</td>
+<td>
+<button type="button" class="cite" data-cite="ex-b" aria-pressed="false">Ex. B</button>
+</td>
+</tr>
+<tr>
+<td>Scripted runs per week</td>
+<td class="num" data-label="weight">20%</td>
+<td class="num">1.0</td>
+<td class="num" data-label="z">0.00</td>
+<td class="num" data-label="n">12</td>
+<td>
+<button type="button" class="cite" data-cite="ex-a" aria-pressed="false">Ex. A</button>
+</td>
+</tr>
+<tr>
+<td>Background share</td>
+<td class="num" data-label="weight">15%</td>
+<td class="num">9%</td>
+<td class="num" data-label="z">−0.02</td>
+<td class="num" data-label="n">66</td>
+<td>
+<button type="button" class="cite" data-cite="ex-b" aria-pressed="false">Ex. B</button>
+</td>
+</tr>
+</tbody>
+</table>
+</div>
+</details>
+<details class="ledger-row" id="ledger-steering">
+<summary aria-label="Steering 50, interval 34 to 68, high confidence">
+<span class="ledger-row__label t-mono-14">Steering</span>
+<span class="ledger-row__rule">
+<svg viewBox="0 0 400 24" aria-hidden="true" focusable="false">
+<path class="m-axis" d="M8 12H392M8 9V15M104 9V15M200 9V15M296 9V15M392 9V15"/>
+<path class="m-ref" d="M200 4V20"/>
+<path class="m-solid m-stroke" stroke-width="2" d="M138.56 12H269.12M138.56 8V16M269.12 8V16"/>
+<path class="m-solid" d="M200 7L205 12L200 17L195 12Z"/>
+</svg>
+</span>
+<span class="ledger-row__value">
+<span class="t-mono-16">50</span> <span class="t-mono-14 ledger-row__interval">[34–68]</span>
+</span>
+<span class="ledger-row__dots">
+<svg viewBox="0 0 30 8" width="30" height="8" role="img" aria-label="high confidence" focusable="false">
+<path class="m-solid" d="M1 4a3 3 0 1 0 6 0a3 3 0 1 0-6 0M12 4a3 3 0 1 0 6 0a3 3 0 1 0-6 0M23 4a3 3 0 1 0 6 0a3 3 0 1 0-6 0"/>
+</svg>
+</span>
+<span class="ledger-row__window tag">Detail</span>
+</summary>
+<div class="ledger-components">
+<table>
+<thead>
+<tr>
+<th>Component</th>
+<th class="num">Weight</th>
+<th class="num">Value</th>
+<th class="num">z</th>
+<th class="num">n</th>
+<th>Evidence</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Briefs needing correction</td>
+<td class="num" data-label="weight">50%</td>
+<td class="num">14%</td>
+<td class="num" data-label="z">+0.03</td>
+<td class="num" data-label="n">132</td>
+<td>
+<button type="button" class="cite" data-cite="ex-e" aria-pressed="false">Ex. E</button>
+</td>
+</tr>
+<tr>
+<td>Early, substantive interrupts</td>
+<td class="num" data-label="weight">50%</td>
+<td class="num">48%</td>
+<td class="num" data-label="z">−0.06</td>
+<td class="num" data-label="n">33</td>
+<td>
+<button type="button" class="cite" data-cite="ex-a" aria-pressed="false">Ex. A</button>
+</td>
+</tr>
+</tbody>
+</table>
+</div>
+</details>
+</section>
+<section class="ledger-group">
+<h3 class="tag">Quality</h3>
+<details class="ledger-row" id="ledger-verification">
+<summary aria-label="Verification 50, interval 46 to 57, high confidence">
+<span class="ledger-row__label t-mono-14">Verification</span>
+<span class="ledger-row__rule">
+<svg viewBox="0 0 400 24" aria-hidden="true" focusable="false">
+<path class="m-axis" d="M8 12H392M8 9V15M104 9V15M200 9V15M296 9V15M392 9V15"/>
+<path class="m-ref" d="M200 4V20"/>
+<path class="m-solid m-stroke" stroke-width="2" d="M184.64 12H226.88M184.64 8V16M226.88 8V16"/>
+<path class="m-solid" d="M200 7L205 12L200 17L195 12Z"/>
+</svg>
+</span>
+<span class="ledger-row__value">
+<span class="t-mono-16">50</span> <span class="t-mono-14 ledger-row__interval">[46–57]</span>
+</span>
+<span class="ledger-row__dots">
+<svg viewBox="0 0 30 8" width="30" height="8" role="img" aria-label="high confidence" focusable="false">
+<path class="m-solid" d="M1 4a3 3 0 1 0 6 0a3 3 0 1 0-6 0M12 4a3 3 0 1 0 6 0a3 3 0 1 0-6 0M23 4a3 3 0 1 0 6 0a3 3 0 1 0-6 0"/>
+</svg>
+</span>
+<span class="ledger-row__window tag">Detail</span>
+</summary>
+<div class="ledger-components">
+<table>
+<thead>
+<tr>
+<th>Component</th>
+<th class="num">Weight</th>
+<th class="num">Value</th>
+<th class="num">z</th>
+<th class="num">n</th>
+<th>Evidence</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Checked after the last edit</td>
+<td class="num" data-label="weight">50%</td>
+<td class="num">40%</td>
+<td class="num" data-label="z">0.00</td>
+<td class="num" data-label="n">316</td>
+<td>
+<button type="button" class="cite" data-cite="ex-c" aria-pressed="false">Ex. C</button>
+</td>
+</tr>
+<tr>
+<td>Failing checks closed</td>
+<td class="num" data-label="weight">30%</td>
+<td class="num">64%</td>
+<td class="num" data-label="z">−0.10</td>
+<td class="num" data-label="n">132</td>
+<td>
+<button type="button" class="cite" data-cite="ex-c" aria-pressed="false">Ex. C</button>
+</td>
+</tr>
+<tr>
+<td>Guardrails per repo</td>
+<td class="num" data-label="weight">20%</td>
+<td class="num">1.0 of 3</td>
+<td class="num" data-label="z">+0.11</td>
+<td class="num" data-label="n">3</td>
+<td>
+<button type="button" class="cite" data-cite="ex-c" aria-pressed="false">Ex. C</button>
+</td>
+</tr>
+</tbody>
+</table>
+</div>
+</details>
+<details class="ledger-row" id="ledger-delivery">
+<summary aria-label="Delivery 49, interval 42 to 56, high confidence">
+<span class="ledger-row__label t-mono-14">Delivery</span>
+<span class="ledger-row__rule">
+<svg viewBox="0 0 400 24" aria-hidden="true" focusable="false">
+<path class="m-axis" d="M8 12H392M8 9V15M104 9V15M200 9V15M296 9V15M392 9V15"/>
+<path class="m-ref" d="M200 4V20"/>
+<path class="m-solid m-stroke" stroke-width="2" d="M169.28 12H223.04M169.28 8V16M223.04 8V16"/>
+<path class="m-solid" d="M196.16 7L201.16 12L196.16 17L191.16 12Z"/>
+</svg>
+</span>
+<span class="ledger-row__value">
+<span class="t-mono-16">49</span> <span class="t-mono-14 ledger-row__interval">[42–56]</span>
+</span>
+<span class="ledger-row__dots">
+<svg viewBox="0 0 30 8" width="30" height="8" role="img" aria-label="high confidence" focusable="false">
+<path class="m-solid" d="M1 4a3 3 0 1 0 6 0a3 3 0 1 0-6 0M12 4a3 3 0 1 0 6 0a3 3 0 1 0-6 0M23 4a3 3 0 1 0 6 0a3 3 0 1 0-6 0"/>
+</svg>
+</span>
+<span class="ledger-row__window tag">Detail</span>
+</summary>
+<div class="ledger-components">
+<table>
+<thead>
+<tr>
+<th>Component</th>
+<th class="num">Weight</th>
+<th class="num">Value</th>
+<th class="num">z</th>
+<th class="num">n</th>
+<th>Evidence</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Landed within a day</td>
+<td class="num" data-label="weight">50%</td>
+<td class="num">45%</td>
+<td class="num" data-label="z">−0.01</td>
+<td class="num" data-label="n">132</td>
+<td>
+<button type="button" class="cite" data-cite="ex-c" aria-pressed="false">Ex. C</button>
+</td>
+</tr>
+<tr>
+<td>Reworked within 72 h</td>
+<td class="num" data-label="weight">35%</td>
+<td class="num">12%</td>
+<td class="num" data-label="z">−0.06</td>
+<td class="num" data-label="n">67</td>
+<td>
+<button type="button" class="cite" data-cite="ex-c" aria-pressed="false">Ex. C</button>
+</td>
+</tr>
+<tr>
+<td>PRs per week</td>
+<td class="num" data-label="weight">15%</td>
+<td class="num">1.0</td>
+<td class="num" data-label="z">0.00</td>
+<td class="num" data-label="n">12</td>
+<td>
+<button type="button" class="cite" data-cite="ex-c" aria-pressed="false">Ex. C</button>
+</td>
+</tr>
+</tbody>
+</table>
+</div>
+</details>
+</section>
+<section class="ledger-group">
+<h3 class="tag">Setup &amp; judgment</h3>
+<details class="ledger-row" id="ledger-context">
+<summary aria-label="Context 50, interval 49 to 50, medium confidence">
+<span class="ledger-row__label t-mono-14">Context</span>
+<span class="ledger-row__rule">
+<svg viewBox="0 0 400 24" aria-hidden="true" focusable="false">
+<path class="m-axis" d="M8 12H392M8 9V15M104 9V15M200 9V15M296 9V15M392 9V15"/>
+<path class="m-ref" d="M200 4V20"/>
+<path class="m-solid m-stroke" stroke-width="2" d="M196.16 12H200M196.16 8V16M200 8V16"/>
+<path class="m-solid" d="M200 7L205 12L200 17L195 12Z"/>
+</svg>
+</span>
+<span class="ledger-row__value">
+<span class="t-mono-16">50</span> <span class="t-mono-14 ledger-row__interval">[49–50]</span>
+</span>
+<span class="ledger-row__dots">
+<svg viewBox="0 0 30 8" width="30" height="8" role="img" aria-label="medium confidence" focusable="false">
+<path class="m-solid" d="M1 4a3 3 0 1 0 6 0a3 3 0 1 0-6 0M12 4a3 3 0 1 0 6 0a3 3 0 1 0-6 0"/>
+<path class="m-axis" d="M23.5 4a2.5 2.5 0 1 0 5 0a2.5 2.5 0 1 0-5 0"/>
+</svg>
+</span>
+<span class="ledger-row__window tag">Detail</span>
+</summary>
+<div class="ledger-components">
+<table>
+<thead>
+<tr>
+<th>Component</th>
+<th class="num">Weight</th>
+<th class="num">Value</th>
+<th class="num">z</th>
+<th class="num">n</th>
+<th>Evidence</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Maintained instruction files</td>
+<td class="num" data-label="weight">35%</td>
+<td class="num">33%</td>
+<td class="num" data-label="z">−0.06</td>
+<td class="num" data-label="n">3</td>
+<td>
+<button type="button" class="cite" data-cite="ex-f" aria-pressed="false">Ex. F</button>
+</td>
+</tr>
+<tr>
+<td>Artifacts in use</td>
+<td class="num" data-label="weight">35%</td>
+<td class="num">2.9</td>
+<td class="num" data-label="z">−0.03</td>
+<td class="num" data-label="n">5</td>
+<td>
+<button type="button" class="cite" data-cite="ex-f" aria-pressed="false">Ex. F</button>
+</td>
+</tr>
+<tr>
+<td>Deliberate resets</td>
+<td class="num" data-label="weight">15%</td>
+<td class="num">36%</td>
+<td class="num" data-label="z">+0.13</td>
+<td class="num" data-label="n">180</td>
+<td>
+<button type="button" class="cite" data-cite="ex-a" aria-pressed="false">Ex. A</button>
+</td>
+</tr>
+<tr>
+<td>Brief structure</td>
+<td class="num" data-label="weight">15%</td>
+<td class="num">2.0 of 5 marks</td>
+<td class="num" data-label="z">0.00</td>
+<td class="num" data-label="n">132</td>
+<td>
+<button type="button" class="cite" data-cite="ex-e" aria-pressed="false">Ex. E</button>
+</td>
+</tr>
+</tbody>
+</table>
+</div>
+</details>
+<details class="ledger-row" id="ledger-judgment">
+<summary aria-label="Judgment 50, interval 43 to 62, medium confidence">
+<span class="ledger-row__label t-mono-14">Judgment</span>
+<span class="ledger-row__rule">
+<svg viewBox="0 0 400 24" aria-hidden="true" focusable="false">
+<path class="m-axis" d="M8 12H392M8 9V15M104 9V15M200 9V15M296 9V15M392 9V15"/>
+<path class="m-ref" d="M200 4V20"/>
+<path class="m-solid m-stroke" stroke-width="2" d="M173.12 12H246.08M173.12 8V16M246.08 8V16"/>
+<path class="m-solid" d="M200 7L205 12L200 17L195 12Z"/>
+</svg>
+</span>
+<span class="ledger-row__value">
+<span class="t-mono-16">50</span> <span class="t-mono-14 ledger-row__interval">[43–62]</span>
+</span>
+<span class="ledger-row__dots">
+<svg viewBox="0 0 30 8" width="30" height="8" role="img" aria-label="medium confidence" focusable="false">
+<path class="m-solid" d="M1 4a3 3 0 1 0 6 0a3 3 0 1 0-6 0M12 4a3 3 0 1 0 6 0a3 3 0 1 0-6 0"/>
+<path class="m-axis" d="M23.5 4a2.5 2.5 0 1 0 5 0a2.5 2.5 0 1 0-5 0"/>
+</svg>
+</span>
+<span class="ledger-row__window tag">Detail</span>
+</summary>
+<div class="ledger-components">
+<table>
+<thead>
+<tr>
+<th>Component</th>
+<th class="num">Weight</th>
+<th class="num">Value</th>
+<th class="num">z</th>
+<th class="num">n</th>
+<th>Evidence</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Deliberate switches per week</td>
+<td class="num" data-label="weight">40%</td>
+<td class="num">1.0</td>
+<td class="num" data-label="z">0.00</td>
+<td class="num" data-label="n">12</td>
+<td>
+<button type="button" class="cite" data-cite="ex-f" aria-pressed="false">Ex. F</button>
+</td>
+</tr>
+<tr>
+<td>Tier matches task size</td>
+<td class="num" data-label="weight">40%</td>
+<td class="num">0.15</td>
+<td class="num" data-label="z">+0.01</td>
+<td class="num" data-label="n">132</td>
+<td>
+<button type="button" class="cite" data-cite="ex-f" aria-pressed="false">Ex. F</button>
+</td>
+</tr>
+<tr>
+<td>Tokens per landed change</td>
+<td class="num" data-label="weight">20%</td>
+<td class="num">600k</td>
+<td class="num" data-label="z">0.00</td>
+<td class="num" data-label="n">79</td>
+<td>
+<button type="button" class="cite" data-cite="ex-f" aria-pressed="false">Ex. F</button>
+</td>
+</tr>
+</tbody>
+</table>
+</div>
+</details>
+</section>
+</div>
+<h3 class="rp-h3 tag">What was read</h3>
+<div class="scroll-x">
+<table class="coverage">
+<thead>
+<tr>
+<th>Tool</th>
+<th>DETAIL</th>
+<th>LIFE</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Claude Code</td>
+<td>
+<span class="mark-text">
+<svg class="icon" viewBox="0 0 12 12" width="12" height="12" aria-hidden="true" focusable="false">
+<rect class="m-solid" x="2" y="2" width="8" height="8"/>
+</svg>read</span> <span class="c-muted">Aug–Nov 2026</span>
+</td>
+<td>
+<span class="mark-text">
+<svg class="icon" viewBox="0 0 12 12" width="12" height="12" aria-hidden="true" focusable="false">
+<rect class="m-solid" x="2" y="2" width="8" height="8"/>
+</svg>read</span> <span class="c-muted">Aug–Nov 2026</span>
+</td>
+</tr>
+</tbody>
+</table>
+</div>
+</section>
+<section class="chapter" id="upgrades" aria-labelledby="upgrades-h">
+<h2 class="t-disp-28" id="upgrades-h">Upgrades</h2>
+<ol class="rp-upgrades">
+<li>
+<span class="rp-upgrades__no t-mono-20" aria-hidden="true">01</span>
+<div>
+<h3 class="t-serif-20 rp-upgrades__title">Close the loop after edits</h3>
+<p class="t-mono-14">60% of edit work had no passing check after the last edit (n=316 edit turns) <button type="button" class="cite" data-cite="ex-c" aria-pressed="false">Ex. C</button>
+</p>
+<p class="t-serif-16">Agents report success confidently; a check after the last edit is what makes &quot;done&quot; true.</p>
+<ol class="rp-steps t-serif-16">
+<li>Add a hook that runs your tests after edits, or name the test command in CLAUDE.md or AGENTS.md.</li>
+</ol>
+</div>
+</li>
+<li>
+<span class="rp-upgrades__no t-mono-20" aria-hidden="true">02</span>
+<div>
+<h3 class="t-serif-20 rp-upgrades__title">Let each prompt carry more work</h3>
+<p class="t-mono-14">about 8.0 actions per typed turn (n=528 turns) <button type="button" class="cite" data-cite="ex-a" aria-pressed="false">Ex. A</button>
+</p>
+<p class="t-serif-16">Long runs you do not have to undo are where agents save the most time.</p>
+<ol class="rp-steps t-serif-16">
+<li>Front-load the brief: the goal, the constraints, the files involved and how to check the result.</li>
+</ol>
+</div>
+</li>
+<li>
+<span class="rp-upgrades__no t-mono-20" aria-hidden="true">03</span>
+<div>
+<h3 class="t-serif-20 rp-upgrades__title">Interrupt early, with a new direction</h3>
+<p class="t-mono-14">48% of your interrupts were early, substantive redirects <button type="button" class="cite" data-cite="ex-a" aria-pressed="false">Ex. A</button>
+</p>
+<p class="t-serif-16">An early redirect saves the run; a late one throws it away.</p>
+<ol class="rp-steps t-serif-16">
+<li>Stop a run that starts wrong within its first few actions, and say what to do instead.</li>
+</ol>
+</div>
+</li>
+</ol>
+</section>
+<section class="chapter" id="exhibits" aria-labelledby="exhibits-h">
+<h2 class="t-disp-28" id="exhibits-h">Exhibits</h2>
+<figure class="exhibit" id="ex-a" aria-labelledby="ex-a-t">
+<header class="exhibit__head">
+<span class="exhibit__letter t-mono-12">Ex. A</span>
+<h3 class="t-disp-20" id="ex-a-t">A day under the loupe</h3>
+<span class="exhibit__tag t-mono-12">Detail · <span class="keep-case">n</span>=92 actions</span>
+</header>
+<div class="scroll-x" data-print="wrap">
+<svg class="mw-960" viewBox="0 0 952 80" role="img" aria-label="2 sessions over 1 h 45 min, at most 1 working at once" focusable="false">
+<g id="swim-typical-labels">
+<text class="t-mono-12 c-muted" x="0" y="38">Claude Code</text>
+<text class="t-mono-12 c-muted" x="0" y="66">Claude Code</text>
+</g>
+<g id="swim-typical-plot">
+<path class="m-axis" d="M160 20H952M160 15V20M612.57 15V20"/>
+<text class="t-mono-12 c-faint" x="163" y="12">T+0h</text>
+<text class="t-mono-12 c-faint" x="615.57" y="12">T+1h</text>
+<path class="m-track" d="M160 29h792v10H160z"/>
+<path class="m-solid" d="M160 29H197.71V39H160z"/>
+<path class="m-wait" d=""/>
+<path class="m-prompt" d="M160.77 22h6l-3 6zM168.31 22h6l-3 6zM175.86 22h6l-3 6zM190.94 22h6l-3 6z"/>
+<path class="m-solid m-stroke" stroke-width="1.5" d=""/>
+<path class="m-solid m-stroke" stroke-width="1.5" stroke-dasharray="4 2" d=""/>
+<path class="m-track" d="M160 57h792v10H160z"/>
+<path class="m-solid" d="M537.14 57H574.86V67H537.14zM914.29 57H952V67H914.29z"/>
+<path class="m-wait" d=""/>
+<path class="m-prompt" d="M537.91 50h6l-3 6zM545.46 50h6l-3 6zM553 50h6l-3 6zM568.09 50h6l-3 6zM915.06 50h6l-3 6zM922.6 50h6l-3 6zM930.14 50h6l-3 6zM945.23 50h6l-3 6z"/>
+<path class="m-solid m-stroke" stroke-width="1.5" d="M567.31 71H574.86M567.31 69V73M574.86 69V73"/>
+<path class="m-solid m-stroke" stroke-width="1.5" stroke-dasharray="4 2" d=""/>
+</g>
+</svg>
+</div>
+<div class="print-chart" aria-hidden="true">
+<svg viewBox="0 0 556 80" focusable="false">
+<use href="#swim-typical-labels"/>
+<svg x="160" y="0" width="396" height="80" viewBox="160 0 396 80">
+<use href="#swim-typical-plot"/>
+</svg>
+</svg>
+<svg viewBox="0 0 556 80" focusable="false">
+<use href="#swim-typical-labels"/>
+<svg x="160" y="0" width="396" height="80" viewBox="556 0 396 80">
+<use href="#swim-typical-plot"/>
+</svg>
+</svg>
+</div>
+<p class="legend">
+<span>
+<svg class="icon" viewBox="0 0 12 12" width="12" height="12" aria-hidden="true" focusable="false">
+<path class="m-solid" d="M0 1h12v10H0z"/>
+</svg>agent works</span>
+<span>
+<svg class="icon" viewBox="0 0 12 12" width="12" height="12" aria-hidden="true" focusable="false">
+<path class="m-prompt" d="M1 2h10L6 11z"/>
+</svg>prompt</span>
+<span>
+<svg class="icon" viewBox="0 0 12 12" width="12" height="12" aria-hidden="true" focusable="false">
+<path class="m-wait" d="M0 6H12"/>
+</svg>agent waits</span>
+<span>
+<svg class="icon" viewBox="0 0 12 12" width="12" height="12" aria-hidden="true" focusable="false">
+<path class="m-solid m-stroke" stroke-width="1.5" d="M0 6H12M.75 3V9M11.25 3V9"/>
+</svg>subagent</span>
+<span>
+<svg class="icon" viewBox="0 0 12 12" width="12" height="12" aria-hidden="true" focusable="false">
+<path class="m-solid m-stroke" stroke-width="1.5" stroke-dasharray="4 2" d="M0 6H12"/>
+</svg>in the background</span>
+</p>
+<details class="rp-more">
+<summary class="t-mono-14">Your busiest day: 2 sessions at once</summary>
+<div class="scroll-x" data-print="wrap">
+<svg class="mw-960" viewBox="0 0 952 108" role="img" aria-label="3 sessions over 55 min, at most 2 working at once" focusable="false">
+<g id="swim-peak-labels">
+<text class="t-mono-12 c-muted" x="0" y="38">Claude Code</text>
+<text class="t-mono-12 c-muted" x="0" y="66">Claude Code</text>
+<text class="t-mono-12 c-muted" x="0" y="94">Claude Code</text>
+</g>
+<g id="swim-peak-plot">
+<path class="m-axis" d="M160 20H952M160 15V20"/>
+<text class="t-mono-12 c-faint" x="163" y="12">T+0h</text>
+<path class="m-track" d="M160 29h792v10H160z"/>
+<path class="m-solid" d="M160 29H232V39H160z"/>
+<path class="m-wait" d=""/>
+<path class="m-prompt" d="M164.2 22h6l-3 6zM178.6 22h6l-3 6zM193 22h6l-3 6zM221.8 22h6l-3 6z"/>
+<path class="m-solid m-stroke" stroke-width="1.5" d="M217.6 43H232M217.6 41V45M232 41V45"/>
+<path class="m-solid m-stroke" stroke-width="1.5" stroke-dasharray="4 2" d=""/>
+<path class="m-track" d="M160 57h792v10H160z"/>
+<path class="m-solid" d="M174.4 57H188.8V67H174.4zM894.4 57H908.8V67H894.4z"/>
+<path class="m-wait" d=""/>
+<path class="m-prompt" d=""/>
+<path class="m-solid m-stroke" stroke-width="1.5" d=""/>
+<path class="m-solid m-stroke" stroke-width="1.5" stroke-dasharray="4 2" d=""/>
+<path class="m-track" d="M160 85h792v10H160z"/>
+<path class="m-solid" d="M880 85H952V95H880z"/>
+<path class="m-wait" d=""/>
+<path class="m-prompt" d="M884.2 78h6l-3 6zM898.6 78h6l-3 6zM913 78h6l-3 6zM941.8 78h6l-3 6z"/>
+<path class="m-solid m-stroke" stroke-width="1.5" d=""/>
+<path class="m-solid m-stroke" stroke-width="1.5" stroke-dasharray="4 2" d=""/>
+</g>
+</svg>
+</div>
+<div class="print-chart" aria-hidden="true">
+<svg viewBox="0 0 556 108" focusable="false">
+<use href="#swim-peak-labels"/>
+<svg x="160" y="0" width="396" height="108" viewBox="160 0 396 108">
+<use href="#swim-peak-plot"/>
+</svg>
+</svg>
+<svg viewBox="0 0 556 108" focusable="false">
+<use href="#swim-peak-labels"/>
+<svg x="160" y="0" width="396" height="108" viewBox="556 0 396 108">
+<use href="#swim-peak-plot"/>
+</svg>
+</svg>
+</div>
+<p class="legend">
+<span>
+<svg class="icon" viewBox="0 0 12 12" width="12" height="12" aria-hidden="true" focusable="false">
+<path class="m-solid" d="M0 1h12v10H0z"/>
+</svg>agent works</span>
+<span>
+<svg class="icon" viewBox="0 0 12 12" width="12" height="12" aria-hidden="true" focusable="false">
+<path class="m-prompt" d="M1 2h10L6 11z"/>
+</svg>prompt</span>
+<span>
+<svg class="icon" viewBox="0 0 12 12" width="12" height="12" aria-hidden="true" focusable="false">
+<path class="m-wait" d="M0 6H12"/>
+</svg>agent waits</span>
+<span>
+<svg class="icon" viewBox="0 0 12 12" width="12" height="12" aria-hidden="true" focusable="false">
+<path class="m-solid m-stroke" stroke-width="1.5" d="M0 6H12M.75 3V9M11.25 3V9"/>
+</svg>subagent</span>
+<span>
+<svg class="icon" viewBox="0 0 12 12" width="12" height="12" aria-hidden="true" focusable="false">
+<path class="m-solid m-stroke" stroke-width="1.5" stroke-dasharray="4 2" d="M0 6H12"/>
+</svg>in the background</span>
+</p>
+</details>
+<figcaption>On a typical active day 2 sessions ran; at the busiest moment 1 worked at once.</figcaption>
+</figure>
+<figure class="exhibit" id="ex-b" aria-labelledby="ex-b-t">
+<header class="exhibit__head">
+<span class="exhibit__letter t-mono-12">Ex. B</span>
+<h3 class="t-disp-20" id="ex-b-t">Delegation</h3>
+<span class="exhibit__tag t-mono-12">Detail · <span class="keep-case">n</span>=108 sessions</span>
+</header>
+<ol class="tree">
+<li>Claude Code · 64 actions<ol>
+<li>Explore × 1 · 8 actions<svg viewBox="0 0 160 6" width="160" height="6" aria-hidden="true" focusable="false">
+<rect class="m-solid" width="20" height="6"/>
+</svg>
+</li>
+</ol>
+</li>
+</ol>
+<div class="stack">
+<svg class="bar" viewBox="0 0 400 8" preserveAspectRatio="none" role="img" aria-label="Subagent runs by type: Explore 33, Implement 33" focusable="false">
+<path class="m-solid" d="M0 0h199v8H0zM201 0h199v8H201z"/>
+</svg>
+<p class="stack__labels t-mono-14 c-muted">
+<span>Explore 33</span>
+<span>Implement 33</span>
+</p>
+</div>
+<figcaption>66 of 108 sessions delegated; the busiest sent work to 1 kind of subagent.</figcaption>
+</figure>
+<figure class="exhibit" id="ex-c" aria-labelledby="ex-c-t">
+<header class="exhibit__head">
+<span class="exhibit__letter t-mono-12">Ex. C</span>
+<h3 class="t-disp-20" id="ex-c-t">Verification loop</h3>
+<span class="exhibit__tag t-mono-12">Detail · <span class="keep-case">n</span>=316 edit turns</span>
+</header>
+<ol class="bars">
+<li>
+<span class="bars__label t-mono-14">Edit turns</span>
+<svg class="bar" viewBox="0 0 100 6" preserveAspectRatio="none" aria-hidden="true" focusable="false">
+<rect class="m-track" width="100" height="6"/>
+<rect class="m-solid" width="100" height="6"/>
+</svg>
+<span class="bars__value t-mono-14">316</span>
+</li>
+<li>
+<span class="bars__label t-mono-14">Checked after the last edit</span>
+<svg class="bar" viewBox="0 0 100 6" preserveAspectRatio="none" aria-hidden="true" focusable="false">
+<rect class="m-track" width="100" height="6"/>
+<rect class="m-solid" width="39.87" height="6"/>
+</svg>
+<span class="bars__value t-mono-14">40%</span>
+</li>
+<li>
+<span class="bars__label t-mono-14">Not checked</span>
+<svg class="bar" viewBox="0 0 100 6" preserveAspectRatio="none" aria-hidden="true" focusable="false">
+<rect class="m-track" width="100" height="6"/>
+<rect class="m-flag" width="60.13" height="6"/>
+</svg>
+<span class="bars__value t-mono-14">
+<svg class="icon" viewBox="0 0 12 12" width="12" height="12" role="img" aria-label="flag" focusable="false">
+<path d="M2 1h1.2v10H2zM3.2 1.5H10L8 4l2 2.5H3.2z"/>
+</svg>60%</span>
+</li>
+<li>
+<span class="bars__label t-mono-14">of those, ran a command not known as a check</span>
+<svg class="bar" viewBox="0 0 100 6" preserveAspectRatio="none" aria-hidden="true" focusable="false">
+<rect class="m-track" width="100" height="6"/>
+<rect class="m-solid" width="0" height="6"/>
+</svg>
+<span class="bars__value t-mono-14">0%</span>
+</li>
+<li>
+<span class="bars__label t-mono-14">Failing checks</span>
+<svg class="bar" viewBox="0 0 100 6" preserveAspectRatio="none" aria-hidden="true" focusable="false">
+<rect class="m-track" width="100" height="6"/>
+<rect class="m-solid" width="100" height="6"/>
+</svg>
+<span class="bars__value t-mono-14">132</span>
+</li>
+<li>
+<span class="bars__label t-mono-14">Passed again in the episode</span>
+<svg class="bar" viewBox="0 0 100 6" preserveAspectRatio="none" aria-hidden="true" focusable="false">
+<rect class="m-track" width="100" height="6"/>
+<rect class="m-solid" width="64.39" height="6"/>
+</svg>
+<span class="bars__value t-mono-14">64%</span>
+</li>
+<li>
+<span class="bars__label t-mono-14">Still failing at the end</span>
+<svg class="bar" viewBox="0 0 100 6" preserveAspectRatio="none" aria-hidden="true" focusable="false">
+<rect class="m-track" width="100" height="6"/>
+<rect class="m-solid" width="35.61" height="6"/>
+</svg>
+<span class="bars__value t-mono-14">36%</span>
+</li>
+<li>
+<span class="bars__label t-mono-14">Fix attempts, median</span>
+<span>
+</span>
+<span class="bars__value t-mono-14">1.0</span>
+</li>
+</ol>
+<ol class="bars">
+<li>
+<span class="bars__label t-mono-14">Guardrails per active repo</span>
+<svg class="bar" viewBox="0 0 100 6" preserveAspectRatio="none" aria-hidden="true" focusable="false">
+<rect class="m-track" width="100" height="6"/>
+<rect class="m-solid" width="33.33" height="6"/>
+</svg>
+<span class="bars__value t-mono-14">1.0 of 3</span>
+</li>
+<li>
+<span class="bars__label t-mono-14">Landed within a day</span>
+<svg class="bar" viewBox="0 0 100 6" preserveAspectRatio="none" aria-hidden="true" focusable="false">
+<rect class="m-track" width="100" height="6"/>
+<rect class="m-solid" width="44.7" height="6"/>
+</svg>
+<span class="bars__value t-mono-14">45%</span>
+</li>
+<li>
+<span class="bars__label t-mono-14">Reworked within 72 h</span>
+<svg class="bar" viewBox="0 0 100 6" preserveAspectRatio="none" aria-hidden="true" focusable="false">
+<rect class="m-track" width="100" height="6"/>
+<rect class="m-solid" width="11.94" height="6"/>
+</svg>
+<span class="bars__value t-mono-14">12%</span>
+</li>
+<li>
+<span class="bars__label t-mono-14">PRs per active week</span>
+<span>
+</span>
+<span class="bars__value t-mono-14">1.0</span>
+</li>
+</ol>
+<figcaption>40% of edit work was checked after the last edit, and 64% of failing checks passed again in the same episode.</figcaption>
+</figure>
+<figure class="exhibit" id="ex-d" aria-labelledby="ex-d-t">
+<header class="exhibit__head">
+<span class="exhibit__letter t-mono-12">Ex. D</span>
+<h3 class="t-disp-20" id="ex-d-t">Habit and rotation</h3>
+<span class="exhibit__tag t-mono-12">Lifetime · <span class="keep-case">n</span>=12 weeks</span>
+</header>
+<div class="scroll-x" data-print="wrap" data-scroll="end">
+<svg class="mw-888" viewBox="0 0 888 80" role="img" aria-label="Active days a week: active in 12 of 52 weeks" focusable="false">
+<g id="habit-labels">
+<text class="t-mono-12 c-muted" x="0" y="30">All tools</text>
+<text class="t-mono-12 c-muted" x="0" y="48">Claude Code</text>
+</g>
+<g id="habit-plot">
+<path class="m-solid" d="M712 6.5l3.5 3.5l-3.5 3.5l-3.5-3.5zM726 6.5l3.5 3.5l-3.5 3.5l-3.5-3.5z"/>
+<path class="m-heat-0" d="M160 20h12v12h-12zM174 20h12v12h-12zM188 20h12v12h-12zM202 20h12v12h-12zM216 20h12v12h-12zM230 20h12v12h-12zM244 20h12v12h-12zM258 20h12v12h-12zM272 20h12v12h-12zM286 20h12v12h-12zM300 20h12v12h-12zM314 20h12v12h-12zM328 20h12v12h-12zM342 20h12v12h-12zM356 20h12v12h-12zM370 20h12v12h-12zM384 20h12v12h-12zM398 20h12v12h-12zM412 20h12v12h-12zM426 20h12v12h-12zM440 20h12v12h-12zM454 20h12v12h-12zM468 20h12v12h-12zM482 20h12v12h-12zM496 20h12v12h-12zM510 20h12v12h-12zM524 20h12v12h-12zM538 20h12v12h-12zM552 20h12v12h-12zM566 20h12v12h-12zM580 20h12v12h-12zM594 20h12v12h-12zM608 20h12v12h-12zM622 20h12v12h-12zM636 20h12v12h-12zM650 20h12v12h-12zM664 20h12v12h-12zM678 20h12v12h-12zM692 20h12v12h-12zM874 20h12v12h-12z"/>
+<path class="m-heat-2" d="M706 20h12v12h-12zM720 20h12v12h-12zM734 20h12v12h-12zM748 20h12v12h-12zM762 20h12v12h-12zM776 20h12v12h-12zM790 20h12v12h-12zM804 20h12v12h-12zM818 20h12v12h-12zM832 20h12v12h-12zM846 20h12v12h-12zM860 20h12v12h-12z"/>
+<path class="m-hatch" d="M160 38h12v12h-12zM174 38h12v12h-12zM188 38h12v12h-12zM202 38h12v12h-12zM216 38h12v12h-12zM230 38h12v12h-12zM244 38h12v12h-12zM258 38h12v12h-12zM272 38h12v12h-12zM286 38h12v12h-12zM300 38h12v12h-12zM314 38h12v12h-12zM328 38h12v12h-12zM342 38h12v12h-12zM356 38h12v12h-12zM370 38h12v12h-12zM384 38h12v12h-12zM398 38h12v12h-12zM412 38h12v12h-12zM426 38h12v12h-12zM440 38h12v12h-12zM454 38h12v12h-12zM468 38h12v12h-12zM482 38h12v12h-12zM496 38h12v12h-12zM510 38h12v12h-12zM524 38h12v12h-12zM538 38h12v12h-12zM552 38h12v12h-12zM566 38h12v12h-12zM580 38h12v12h-12zM594 38h12v12h-12zM608 38h12v12h-12zM622 38h12v12h-12zM636 38h12v12h-12zM650 38h12v12h-12zM664 38h12v12h-12zM678 38h12v12h-12zM692 38h12v12h-12z"/>
+<path class="m-heat-0" d="M874 38h12v12h-12z"/>
+<path class="m-heat-2" d="M706 38h12v12h-12zM720 38h12v12h-12zM734 38h12v12h-12zM748 38h12v12h-12zM762 38h12v12h-12zM776 38h12v12h-12zM790 38h12v12h-12zM804 38h12v12h-12zM818 38h12v12h-12zM832 38h12v12h-12zM846 38h12v12h-12zM860 38h12v12h-12z"/>
+<path class="m-axis" d="M706.5 57V62H885.5V57"/>
+<text class="t-mono-12 c-faint" x="886" y="75" text-anchor="end">DETAIL</text>
+</g>
+</svg>
+</div>
+<div class="print-chart" aria-hidden="true">
+<svg viewBox="0 0 524 80" focusable="false">
+<use href="#habit-labels"/>
+<svg x="160" y="0" width="364" height="80" viewBox="160 0 364 80">
+<use href="#habit-plot"/>
+</svg>
+</svg>
+<svg viewBox="0 0 524 80" focusable="false">
+<use href="#habit-labels"/>
+<svg x="160" y="0" width="364" height="80" viewBox="524 0 364 80">
+<use href="#habit-plot"/>
+</svg>
+</svg>
+</div>
+<p class="t-mono-14 c-muted">W48 2025 to W47 2026</p>
+<p class="legend">
+<span>
+<svg class="icon" viewBox="0 0 12 12" width="12" height="12" aria-hidden="true" focusable="false">
+<rect class="m-heat-0" width="12" height="12"/>
+</svg>0 days</span>
+<span>
+<svg class="icon" viewBox="0 0 12 12" width="12" height="12" aria-hidden="true" focusable="false">
+<rect class="m-heat-1" width="12" height="12"/>
+</svg>1 to 2</span>
+<span>
+<svg class="icon" viewBox="0 0 12 12" width="12" height="12" aria-hidden="true" focusable="false">
+<rect class="m-heat-2" width="12" height="12"/>
+</svg>3 to 4</span>
+<span>
+<svg class="icon" viewBox="0 0 12 12" width="12" height="12" aria-hidden="true" focusable="false">
+<rect class="m-heat-3" width="12" height="12"/>
+</svg>5 to 6</span>
+<span>
+<svg class="icon" viewBox="0 0 12 12" width="12" height="12" aria-hidden="true" focusable="false">
+<rect class="m-heat-4" width="12" height="12"/>
+</svg>7</span>
+<span>
+<svg class="icon" viewBox="0 0 12 12" width="12" height="12" aria-hidden="true" focusable="false">
+<rect class="m-hatch" width="12" height="12"/>
+</svg>not retained</span>
+<span>
+<svg class="icon" viewBox="0 0 12 12" width="12" height="12" aria-hidden="true" focusable="false">
+<path class="m-solid" d="M6 1L11 6L6 11L1 6Z"/>
+</svg>first seen</span>
+</p>
+<ul class="firsts t-mono-14">
+<li>scripted runs <span class="c-muted">W35 2026</span>
+</li>
+<li>model switching <span class="c-muted">W35 2026</span>
+</li>
+<li>parallel sessions <span class="c-muted">W35 2026</span>
+</li>
+<li>skills <span class="c-muted">W35 2026</span>
+</li>
+<li>subagents <span class="c-muted">W35 2026</span>
+</li>
+<li>background agents <span class="c-muted">W36 2026</span>
+</li>
+</ul>
+<div class="rp-gap">
+<div class="multiples">
+<section>
+<h4 class="tag">Prompts by local hour</h4>
+<ol class="bars">
+<li>
+<span class="bars__label t-mono-14">Night 0 to 6</span>
+<svg class="bar" viewBox="0 0 100 6" preserveAspectRatio="none" aria-hidden="true" focusable="false">
+<rect class="m-track" width="100" height="6"/>
+<rect class="m-solid" width="0" height="6"/>
+</svg>
+<span class="bars__value t-mono-14">0</span>
+</li>
+<li>
+<span class="bars__label t-mono-14">Morning 6 to 12</span>
+<svg class="bar" viewBox="0 0 100 6" preserveAspectRatio="none" aria-hidden="true" focusable="false">
+<rect class="m-track" width="100" height="6"/>
+<rect class="m-solid" width="0" height="6"/>
+</svg>
+<span class="bars__value t-mono-14">0</span>
+</li>
+<li>
+<span class="bars__label t-mono-14">Afternoon 12 to 18</span>
+<svg class="bar" viewBox="0 0 100 6" preserveAspectRatio="none" aria-hidden="true" focusable="false">
+<rect class="m-track" width="100" height="6"/>
+<rect class="m-solid" width="100" height="6"/>
+</svg>
+<span class="bars__value t-mono-14">528</span>
+</li>
+<li>
+<span class="bars__label t-mono-14">Evening 18 to 24</span>
+<svg class="bar" viewBox="0 0 100 6" preserveAspectRatio="none" aria-hidden="true" focusable="false">
+<rect class="m-track" width="100" height="6"/>
+<rect class="m-solid" width="0" height="6"/>
+</svg>
+<span class="bars__value t-mono-14">0</span>
+</li>
+</ol>
+</section>
+<section>
+<h4 class="tag">Sessions by prompts</h4>
+<ol class="bars">
+<li>
+<span class="bars__label t-mono-14">1</span>
+<svg class="bar" viewBox="0 0 100 6" preserveAspectRatio="none" aria-hidden="true" focusable="false">
+<rect class="m-track" width="100" height="6"/>
+<rect class="m-solid" width="0" height="6"/>
+</svg>
+<span class="bars__value t-mono-14">0</span>
+</li>
+<li>
+<span class="bars__label t-mono-14">2 to 3</span>
+<svg class="bar" viewBox="0 0 100 6" preserveAspectRatio="none" aria-hidden="true" focusable="false">
+<rect class="m-track" width="100" height="6"/>
+<rect class="m-solid" width="0" height="6"/>
+</svg>
+<span class="bars__value t-mono-14">0</span>
+</li>
+<li>
+<span class="bars__label t-mono-14">4 to 10</span>
+<svg class="bar" viewBox="0 0 100 6" preserveAspectRatio="none" aria-hidden="true" focusable="false">
+<rect class="m-track" width="100" height="6"/>
+<rect class="m-solid" width="100" height="6"/>
+</svg>
+<span class="bars__value t-mono-14">96</span>
+</li>
+<li>
+<span class="bars__label t-mono-14">11 to 30</span>
+<svg class="bar" viewBox="0 0 100 6" preserveAspectRatio="none" aria-hidden="true" focusable="false">
+<rect class="m-track" width="100" height="6"/>
+<rect class="m-solid" width="0" height="6"/>
+</svg>
+<span class="bars__value t-mono-14">0</span>
+</li>
+<li>
+<span class="bars__label t-mono-14">31+</span>
+<svg class="bar" viewBox="0 0 100 6" preserveAspectRatio="none" aria-hidden="true" focusable="false">
+<rect class="m-track" width="100" height="6"/>
+<rect class="m-solid" width="0" height="6"/>
+</svg>
+<span class="bars__value t-mono-14">0</span>
+</li>
+</ol>
+</section>
+<section>
+<h4 class="tag">Sessions by length</h4>
+<ol class="bars">
+<li>
+<span class="bars__label t-mono-14">under 10 min</span>
+<svg class="bar" viewBox="0 0 100 6" preserveAspectRatio="none" aria-hidden="true" focusable="false">
+<rect class="m-track" width="100" height="6"/>
+<rect class="m-solid" width="100" height="6"/>
+</svg>
+<span class="bars__value t-mono-14">60</span>
+</li>
+<li>
+<span class="bars__label t-mono-14">10 to 60 min</span>
+<svg class="bar" viewBox="0 0 100 6" preserveAspectRatio="none" aria-hidden="true" focusable="false">
+<rect class="m-track" width="100" height="6"/>
+<rect class="m-solid" width="60" height="6"/>
+</svg>
+<span class="bars__value t-mono-14">36</span>
+</li>
+<li>
+<span class="bars__label t-mono-14">1 to 4 h</span>
+<svg class="bar" viewBox="0 0 100 6" preserveAspectRatio="none" aria-hidden="true" focusable="false">
+<rect class="m-track" width="100" height="6"/>
+<rect class="m-solid" width="0" height="6"/>
+</svg>
+<span class="bars__value t-mono-14">0</span>
+</li>
+<li>
+<span class="bars__label t-mono-14">over 4 h</span>
+<svg class="bar" viewBox="0 0 100 6" preserveAspectRatio="none" aria-hidden="true" focusable="false">
+<rect class="m-track" width="100" height="6"/>
+<rect class="m-solid" width="0" height="6"/>
+</svg>
+<span class="bars__value t-mono-14">0</span>
+</li>
+</ol>
+</section>
+</div>
+</div>
+<figcaption>You were active in 12 of the last 52 weeks, across 1 tool.</figcaption>
+</figure>
+<figure class="exhibit exhibit--empty" id="ex-e" aria-labelledby="ex-e-t">
+<header class="exhibit__head">
+<span class="exhibit__letter t-mono-12">Ex. E</span>
+<h3 class="t-disp-20" id="ex-e-t">Then and now</h3>
+<span class="exhibit__tag t-mono-12">Lifetime</span>
+</header>
+<svg class="exhibit__placeholder" height="48" aria-hidden="true" focusable="false">
+<rect class="m-hatch" width="100%" height="48"/>
+</svg>
+<p class="exhibit__note t-mono-14">not enough data yet: n=81 days, needs 180</p>
+<figcaption>Your first 90 days against your last 90 show here.</figcaption>
+</figure>
+<figure class="exhibit" id="ex-f" aria-labelledby="ex-f-t">
+<header class="exhibit__head">
+<span class="exhibit__letter t-mono-12">Ex. F</span>
+<h3 class="t-disp-20" id="ex-f-t">Range and setup</h3>
+<span class="exhibit__tag t-mono-12">Detail and lifetime</span>
+</header>
+<div class="multiples">
+<section>
+<h4 class="tag">Agent edits by language</h4>
+<ol class="bars">
+<li>
+<span class="bars__label t-mono-14">JavaScript and TypeScript</span>
+<svg class="bar" viewBox="0 0 100 6" preserveAspectRatio="none" aria-hidden="true" focusable="false">
+<rect class="m-track" width="100" height="6"/>
+<rect class="m-solid" width="100" height="6"/>
+</svg>
+<span class="bars__value t-mono-14">316</span>
+</li>
+</ol>
+</section>
+<section>
+<h4 class="tag">Checks by toolchain</h4>
+<ol class="bars">
+<li>
+<span class="bars__label t-mono-14">JavaScript and TypeScript</span>
+<svg class="bar" viewBox="0 0 100 6" preserveAspectRatio="none" aria-hidden="true" focusable="false">
+<rect class="m-track" width="100" height="6"/>
+<rect class="m-solid" width="100" height="6"/>
+</svg>
+<span class="bars__value t-mono-14">343</span>
+</li>
+</ol>
+</section>
+<section>
+<h4 class="tag">Sessions by model</h4>
+<ol class="bars">
+<li>
+<span class="bars__label t-mono-14">claude-sonnet-4</span>
+<svg class="bar" viewBox="0 0 100 6" preserveAspectRatio="none" aria-hidden="true" focusable="false">
+<rect class="m-track" width="100" height="6"/>
+<rect class="m-solid" width="100" height="6"/>
+</svg>
+<span class="bars__value t-mono-14">72</span>
+</li>
+<li>
+<span class="bars__label t-mono-14">claude-opus-4</span>
+<svg class="bar" viewBox="0 0 100 6" preserveAspectRatio="none" aria-hidden="true" focusable="false">
+<rect class="m-track" width="100" height="6"/>
+<rect class="m-solid" width="77.78" height="6"/>
+</svg>
+<span class="bars__value t-mono-14">56</span>
+</li>
+</ol>
+</section>
+</div>
+<h3 class="rp-h3 tag">Tools</h3>
+<div class="scroll-x">
+<table class="rp-table">
+<thead>
+<tr>
+<th>Tool</th>
+<th>Window</th>
+<th class="num">Sessions</th>
+<th class="num">Prompts</th>
+<th class="num">Actions</th>
+<th>Span</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Claude Code</td>
+<td>DETAIL</td>
+<td class="num">108</td>
+<td class="num">528</td>
+<td class="num">4,263</td>
+<td>Aug–Nov 2026</td>
+</tr>
+<tr>
+<td>Claude Code</td>
+<td>LIFE</td>
+<td class="num">0</td>
+<td class="num">528</td>
+<td class="num">0</td>
+<td>Aug–Nov 2026</td>
+</tr>
+</tbody>
+</table>
+</div>
+<h3 class="rp-h3 tag">Projects</h3>
+<div class="scroll-x">
+<table class="rp-table">
+<thead>
+<tr>
+<th>Project</th>
+<th class="num">Sessions</th>
+<th class="num">Active weeks</th>
+<th>Tools</th>
+<th>Hook</th>
+<th>CI</th>
+<th>Tests named</th>
+<th>Instructions</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>repo-2</td>
+<td class="num">32</td>
+<td class="num">12</td>
+<td>Claude Code</td>
+<td>
+<span class="c-faint">no</span>
+</td>
+<td>
+<span class="c-faint">no</span>
+</td>
+<td>
+<span class="c-faint">no</span>
+</td>
+<td>
+<span class="c-faint">no</span>
+</td>
+</tr>
+<tr>
+<td>repo-1</td>
+<td class="num">32</td>
+<td class="num">12</td>
+<td>Claude Code</td>
+<td>
+<span class="c-faint">no</span>
+</td>
+<td>
+<span class="c-verdigris">
+<svg class="icon" viewBox="0 0 12 12" width="12" height="12" role="img" aria-label="yes" focusable="false">
+<path d="M1 6.5l1.4-1.4 2.4 2.4 4.8-4.8L11 4.1l-6.2 6.2z"/>
+</svg>
+</span>
+</td>
+<td>
+<span class="c-faint">no</span>
+</td>
+<td>
+<span class="c-faint">no</span>
+</td>
+</tr>
+<tr>
+<td>repo-0</td>
+<td class="num">32</td>
+<td class="num">12</td>
+<td>Claude Code</td>
+<td>
+<span class="c-faint">no</span>
+</td>
+<td>
+<span class="c-verdigris">
+<svg class="icon" viewBox="0 0 12 12" width="12" height="12" role="img" aria-label="yes" focusable="false">
+<path d="M1 6.5l1.4-1.4 2.4 2.4 4.8-4.8L11 4.1l-6.2 6.2z"/>
+</svg>
+</span>
+</td>
+<td>
+<span class="c-verdigris">
+<svg class="icon" viewBox="0 0 12 12" width="12" height="12" role="img" aria-label="yes" focusable="false">
+<path d="M1 6.5l1.4-1.4 2.4 2.4 4.8-4.8L11 4.1l-6.2 6.2z"/>
+</svg>
+</span>
+</td>
+<td>
+<span class="c-verdigris">
+<svg class="icon" viewBox="0 0 12 12" width="12" height="12" role="img" aria-label="yes" focusable="false">
+<path d="M1 6.5l1.4-1.4 2.4 2.4 4.8-4.8L11 4.1l-6.2 6.2z"/>
+</svg>
+</span>
+</td>
+</tr>
+</tbody>
+</table>
+</div>
+<h3 class="rp-h3 tag">Setup</h3>
+<div class="scroll-x">
+<table class="rp-table">
+<thead>
+<tr>
+<th>Kind</th>
+<th class="num">Your own</th>
+<th class="num">Installed</th>
+<th class="num">Other</th>
+<th class="num">In use</th>
+<th>In use, by name</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Skills</td>
+<td class="num">2</td>
+<td class="num">0</td>
+<td class="num">0</td>
+<td class="num">2</td>
+<td>skill-1, skill-2</td>
+</tr>
+<tr>
+<td>Plugins</td>
+<td class="num">0</td>
+<td class="num">3</td>
+<td class="num">0</td>
+<td class="num">3</td>
+<td>plugin-1, plugin-2, plugin-3</td>
+</tr>
+</tbody>
+</table>
+</div>
+<figcaption>Most agent edits were in JavaScript and TypeScript; 1 tool and 3 projects appear in this history.</figcaption>
+</figure>
+</section>
+<section class="chapter" id="health" aria-labelledby="health-h">
+<h2 class="t-disp-28" id="health-h">Data health</h2>
+<p class="t-serif-20">Consistent, with notes: nothing failed; the notes below are worth a look.</p>
+<p class="t-serif-16 c-muted">These checks make a false history harder, not impossible: one whose times were all moved together can still pass.</p>
+<p class="t-mono-14">0% of your typed turns come from tools whose server-issued ids checked out (shown, never scored)</p>
+<h3 class="rp-h3 tag">Integrity checks</h3>
+<div class="scroll-x">
+<table class="rp-table">
+<thead>
+<tr>
+<th>Check</th>
+<th>Result</th>
+<th>What it says</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Message ids follow time</td>
+<td>
+<span class="mark-text">
+<svg class="icon" viewBox="0 0 12 12" width="12" height="12" aria-hidden="true" focusable="false">
+<circle class="m-hatch" cx="6" cy="6" r="4"/>
+</svg>not applicable</span>
+</td>
+<td>Too few records for this check.</td>
+</tr>
+<tr>
+<td>Id order matches time order</td>
+<td>
+<span class="mark-text">
+<svg class="icon" viewBox="0 0 12 12" width="12" height="12" aria-hidden="true" focusable="false">
+<circle class="m-hatch" cx="6" cy="6" r="4"/>
+</svg>not applicable</span>
+</td>
+<td>Too few records for this check.</td>
+</tr>
+<tr>
+<td>History matches transcripts</td>
+<td>
+<span class="mark-text">
+<svg class="icon" viewBox="0 0 12 12" width="12" height="12" aria-hidden="true" focusable="false">
+<circle class="m-pass" cx="6" cy="6" r="4"/>
+</svg>pass</span>
+</td>
+<td>The transcripts match the prompt history; there were no usage statistics to compare.</td>
+</tr>
+<tr>
+<td>One account</td>
+<td>
+<span class="mark-text">
+<svg class="icon" viewBox="0 0 12 12" width="12" height="12" aria-hidden="true" focusable="false">
+<circle class="m-hatch" cx="6" cy="6" r="4"/>
+</svg>not applicable</span>
+</td>
+<td>There was nothing here for this check to read.</td>
+</tr>
+<tr>
+<td>File times</td>
+<td>
+<span class="mark-text">
+<svg class="icon" viewBox="0 0 12 12" width="12" height="12" aria-hidden="true" focusable="false">
+<circle class="m-hatch" cx="6" cy="6" r="4"/>
+</svg>not applicable</span>
+</td>
+<td>Too few records for this check.</td>
+</tr>
+<tr>
+<td>Every Codex rollout is indexed</td>
+<td>
+<span class="mark-text">
+<svg class="icon" viewBox="0 0 12 12" width="12" height="12" aria-hidden="true" focusable="false">
+<circle class="m-hatch" cx="6" cy="6" r="4"/>
+</svg>not applicable</span>
+</td>
+<td>Codex&#39;s thread index was not found.</td>
+</tr>
+<tr>
+<td>Rollout ids match file names</td>
+<td>
+<span class="mark-text">
+<svg class="icon" viewBox="0 0 12 12" width="12" height="12" aria-hidden="true" focusable="false">
+<circle class="m-hatch" cx="6" cy="6" r="4"/>
+</svg>not applicable</span>
+</td>
+<td>There was nothing here for this check to read.</td>
+</tr>
+<tr>
+<td>Usage-limit readings move forward</td>
+<td>
+<span class="mark-text">
+<svg class="icon" viewBox="0 0 12 12" width="12" height="12" aria-hidden="true" focusable="false">
+<circle class="m-hatch" cx="6" cy="6" r="4"/>
+</svg>not applicable</span>
+</td>
+<td>Too few records for this check.</td>
+</tr>
+<tr>
+<td>Models and versions existed then</td>
+<td>
+<span class="mark-text">
+<svg class="icon" viewBox="0 0 12 12" width="12" height="12" aria-hidden="true" focusable="false">
+<circle class="m-pass" cx="6" cy="6" r="4"/>
+</svg>pass</span>
+</td>
+<td>Nothing unusual.</td>
+</tr>
+<tr>
+<td>Where prompts came from</td>
+<td>
+<span class="mark-text">
+<svg class="icon" viewBox="0 0 12 12" width="12" height="12" aria-hidden="true" focusable="false">
+<circle class="m-axis" cx="6" cy="6" r="4"/>
+</svg>count only</span>
+</td>
+<td>This check only counts where prompts came from.</td>
+</tr>
+<tr>
+<td>Prompt rhythm</td>
+<td>
+<span class="mark-text">
+<svg class="icon" viewBox="0 0 12 12" width="12" height="12" aria-hidden="true" focusable="false">
+<circle class="m-hatch" cx="6" cy="6" r="4"/>
+</svg>not applicable</span>
+</td>
+<td>There was nothing here for this check to read.</td>
+</tr>
+<tr>
+<td>Repeated long prompts</td>
+<td>
+<span class="mark-text">
+<svg class="icon" viewBox="0 0 12 12" width="12" height="12" aria-hidden="true" focusable="false">
+<circle class="m-hatch" cx="6" cy="6" r="4"/>
+</svg>not applicable</span>
+</td>
+<td>There was nothing here for this check to read.</td>
+</tr>
+<tr>
+<td>Recent burst of activity</td>
+<td>
+<span class="mark-text">
+<svg class="icon" viewBox="0 0 12 12" width="12" height="12" aria-hidden="true" focusable="false">
+<circle class="m-pass" cx="6" cy="6" r="4"/>
+</svg>pass</span>
+</td>
+<td>Nothing unusual.</td>
+</tr>
+<tr>
+<td>Tool calls without results</td>
+<td>
+<span class="mark-text">
+<svg class="icon" viewBox="0 0 12 12" width="12" height="12" aria-hidden="true" focusable="false">
+<circle class="m-pass" cx="6" cy="6" r="4"/>
+</svg>pass</span>
+</td>
+<td>Nothing unusual.</td>
+</tr>
+<tr>
+<td>Recently added setup</td>
+<td>
+<span class="mark-text">
+<svg class="icon" viewBox="0 0 12 12" width="12" height="12" aria-hidden="true" focusable="false">
+<circle class="m-pass" cx="6" cy="6" r="4"/>
+</svg>pass</span>
+</td>
+<td>Nothing unusual.</td>
+</tr>
+<tr>
+<td>Checked against server records</td>
+<td>
+<span class="mark-text">
+<svg class="icon" viewBox="0 0 12 12" width="12" height="12" aria-hidden="true" focusable="false">
+<circle class="m-solid" cx="6" cy="6" r="4"/>
+</svg>note</span>
+</td>
+<td>What was checked rests on this machine&#39;s own records alone.<br>
+<span class="c-muted">No check on server-issued data could confirm this history, so what was checked rests on the tools&#39; own local records alone. Which tools and providers did you use?</span>
+</td>
+</tr>
+<tr>
+<td>Turns without server ids</td>
+<td>
+<span class="mark-text">
+<svg class="icon" viewBox="0 0 12 12" width="12" height="12" aria-hidden="true" focusable="false">
+<circle class="m-solid" cx="6" cy="6" r="4"/>
+</svg>note</span>
+</td>
+<td>Many turns carry no server-issued id.<br>
+<span class="c-muted">528 typed turns come from a tool that records server-issued ids, but none of them carries one. Were these sessions run through another provider or a gateway?</span>
+</td>
+</tr>
+</tbody>
+</table>
+</div>
+<h3 class="rp-h3 tag">Sources</h3>
+<div class="scroll-x">
+<table class="rp-table">
+<thead>
+<tr>
+<th>Tool</th>
+<th>Window</th>
+<th>Source</th>
+<th>Span</th>
+<th class="num">Sessions</th>
+<th class="num">Prompts</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Claude Code</td>
+<td>DETAIL</td>
+<td>claude-code.transcripts: read</td>
+<td>Aug–Nov 2026</td>
+<td class="num">108</td>
+<td class="num">528</td>
+</tr>
+<tr>
+<td>Claude Code</td>
+<td>LIFE</td>
+<td>claude-code.config: read<br>claude-code.history: read</td>
+<td>Aug–Nov 2026</td>
+<td class="num">0</td>
+<td class="num">528</td>
+</tr>
+</tbody>
+</table>
+</div>
+<p class="t-serif-16">Repo signals: read.</p>
+<p class="t-serif-16">Nothing was left out.</p>
+</section>
+<section class="chapter" id="share" aria-labelledby="share-h">
+<h2 class="t-disp-28" id="share-h">Share</h2>
+<p class="t-serif-16">Nothing here has left your machine. These are the only two things made to be shared, shown exactly as they would be.</p>
+<h3 class="rp-h3 tag">Share card</h3>
+<figure class="rp-card">
+<svg xmlns="http://www.w3.org/2000/svg" class="share-card" width="1200" height="630" viewBox="0 0 1200 630" role="img" aria-label="AI practice report share card">
+<rect class="card-bg" width="1200" height="630"/>
+<path class="card-line" d="M56 562H1144"/>
+<text class="t-disp-28 card-brand" x="56" y="96">AI practice report</text>
+<g data-field="roles">
+<text class="t-mono-12 card-faint" x="56" y="226">Reads as</text>
+<text class="t-mono-20" x="56" y="256">Frontend</text>
+</g>
+<g data-field="ledger">
+<text class="t-mono-16" x="500" y="226">Leverage</text>
+<svg viewBox="0 0 400 24" x="656" y="208" width="420" height="25.2" aria-hidden="true" focusable="false">
+<path class="m-axis" d="M8 12H392M8 9V15M104 9V15M200 9V15M296 9V15M392 9V15"/>
+<path class="m-ref" d="M200 4V20"/>
+<path class="m-solid m-stroke" stroke-width="2" d="M200 12H207.68M200 8V16M207.68 8V16"/>
+<path class="m-solid" d="M200 7L205 12L200 17L195 12Z"/>
+</svg>
+<text class="t-mono-16" x="1144" y="226" text-anchor="end">50</text>
+<text class="t-mono-16" x="500" y="272">Orchestration</text>
+<svg viewBox="0 0 400 24" x="656" y="254" width="420" height="25.2" aria-hidden="true" focusable="false">
+<path class="m-axis" d="M8 12H392M8 9V15M104 9V15M200 9V15M296 9V15M392 9V15"/>
+<path class="m-ref" d="M200 4V20"/>
+<path class="m-solid m-stroke" stroke-width="2" d="M188.48 12H207.68M188.48 8V16M207.68 8V16"/>
+<path class="m-solid" d="M200 7L205 12L200 17L195 12Z"/>
+</svg>
+<text class="t-mono-16" x="1144" y="272" text-anchor="end">50</text>
+<text class="t-mono-16" x="500" y="318">Steering</text>
+<svg viewBox="0 0 400 24" x="656" y="300" width="420" height="25.2" aria-hidden="true" focusable="false">
+<path class="m-axis" d="M8 12H392M8 9V15M104 9V15M200 9V15M296 9V15M392 9V15"/>
+<path class="m-ref" d="M200 4V20"/>
+<path class="m-solid m-stroke" stroke-width="2" d="M138.56 12H269.12M138.56 8V16M269.12 8V16"/>
+<path class="m-solid" d="M200 7L205 12L200 17L195 12Z"/>
+</svg>
+<text class="t-mono-16" x="1144" y="318" text-anchor="end">50</text>
+<text class="t-mono-16" x="500" y="364">Verification</text>
+<svg viewBox="0 0 400 24" x="656" y="346" width="420" height="25.2" aria-hidden="true" focusable="false">
+<path class="m-axis" d="M8 12H392M8 9V15M104 9V15M200 9V15M296 9V15M392 9V15"/>
+<path class="m-ref" d="M200 4V20"/>
+<path class="m-solid m-stroke" stroke-width="2" d="M184.64 12H226.88M184.64 8V16M226.88 8V16"/>
+<path class="m-solid" d="M200 7L205 12L200 17L195 12Z"/>
+</svg>
+<text class="t-mono-16" x="1144" y="364" text-anchor="end">50</text>
+<text class="t-mono-16" x="500" y="410">Delivery</text>
+<svg viewBox="0 0 400 24" x="656" y="392" width="420" height="25.2" aria-hidden="true" focusable="false">
+<path class="m-axis" d="M8 12H392M8 9V15M104 9V15M200 9V15M296 9V15M392 9V15"/>
+<path class="m-ref" d="M200 4V20"/>
+<path class="m-solid m-stroke" stroke-width="2" d="M169.28 12H223.04M169.28 8V16M223.04 8V16"/>
+<path class="m-solid" d="M196.16 7L201.16 12L196.16 17L191.16 12Z"/>
+</svg>
+<text class="t-mono-16" x="1144" y="410" text-anchor="end">49</text>
+<text class="t-mono-16" x="500" y="456">Context</text>
+<svg viewBox="0 0 400 24" x="656" y="438" width="420" height="25.2" aria-hidden="true" focusable="false">
+<path class="m-axis" d="M8 12H392M8 9V15M104 9V15M200 9V15M296 9V15M392 9V15"/>
+<path class="m-ref" d="M200 4V20"/>
+<path class="m-solid m-stroke" stroke-width="2" d="M196.16 12H200M196.16 8V16M200 8V16"/>
+<path class="m-solid" d="M200 7L205 12L200 17L195 12Z"/>
+</svg>
+<text class="t-mono-16" x="1144" y="456" text-anchor="end">50</text>
+<text class="t-mono-16" x="500" y="502">Judgment</text>
+<svg viewBox="0 0 400 24" x="656" y="484" width="420" height="25.2" aria-hidden="true" focusable="false">
+<path class="m-axis" d="M8 12H392M8 9V15M104 9V15M200 9V15M296 9V15M392 9V15"/>
+<path class="m-ref" d="M200 4V20"/>
+<path class="m-solid m-stroke" stroke-width="2" d="M173.12 12H246.08M173.12 8V16M246.08 8V16"/>
+<path class="m-solid" d="M200 7L205 12L200 17L195 12Z"/>
+</svg>
+<text class="t-mono-16" x="1144" y="502" text-anchor="end">50</text>
+</g>
+<g data-field="band" hidden="">
+<g class="card-seal" transform="translate(56 346)">
+<svg class="seal--struck" viewBox="0 0 192 192" width="184" height="184" role="img" aria-label="DEVELOPING, 50">
+<defs>
+<path id="card-seal-ringtop" d="M24.45 137.31A82.62 82.62 0 1 1 167.55 137.31"/>
+<path id="card-seal-ringbottom" d="M16.86 141.69A91.38 91.38 0 0 0 175.14 141.69"/>
+</defs>
+<circle class="seal-disc" cx="96" cy="96" r="80"/>
+<circle class="seal-ring" cx="96" cy="96" r="94" stroke-width="1.5"/>
+<circle class="seal-ring" cx="96" cy="96" r="80" stroke-width="0.75"/>
+<text class="seal-ringtext" text-anchor="middle">
+<textPath href="#card-seal-ringtop" startOffset="50%">AI practice report</textPath>
+</text>
+<text class="seal-ringtext" text-anchor="middle">
+<textPath href="#card-seal-ringbottom" startOffset="50%">vs reference v0</textPath>
+</text>
+<text class="seal-text t-mono-64" x="96" y="111" text-anchor="middle">50</text>
+<text class="seal-text seal-band t-mono-16" x="96" y="137" text-anchor="middle">DEVELOPING</text>
+</svg>
+</g>
+</g>
+<g data-field="date">
+<text class="t-mono-14 card-muted" x="1144" y="90" text-anchor="end">Nov 2026</text>
+</g>
+<text class="t-mono-12 card-faint" x="56" y="594">ai-practice-report · scores vs reference v0, not a population · github.com/build-with-bala/ai-practice-report</text>
+</svg>
+<figcaption class="t-serif-16">The share card at its full content: 1200 by 630 when downloaded.</figcaption>
+</figure>
+<ul class="rp-fields t-mono-14">
+<li data-field-text="roles">
+<span class="c-muted">Reads as</span>
+<span>Frontend</span>
+</li>
+<li data-field-text="ledger">
+<span class="c-muted">Seven dimensions</span>
+<span>Leverage 50, Orchestration 50, Steering 50, Verification 50, Delivery 49, Context 50, Judgment 50</span>
+</li>
+<li data-field-text="band" hidden="">
+<span class="c-muted">Overall band</span>
+<span>DEVELOPING, 50, 7/7 dimensions</span>
+</li>
+<li data-field-text="date">
+<span class="c-muted">Month</span>
+<span>Nov 2026</span>
+</li>
+</ul>
+<div class="kit-controls rp-card-controls">
+<button type="button" data-card-field="roles" aria-pressed="true">Reads as</button>
+<button type="button" data-card-field="ledger" aria-pressed="true">Seven dimensions</button>
+<button type="button" data-card-field="band" aria-pressed="false">Overall band</button>
+<button type="button" data-card-field="date" aria-pressed="true">Month</button>
+<button type="button" data-card-save="svg">Download SVG</button>
+<button type="button" data-card-save="png">Download PNG</button>
+</div>
+<script type="application/json" id="aipr-share">{"stem":"ai-practice-report-2026-11-16","cardCss":".share-card text{fill:#EDE7DA}\\n.share-card [hidden]{display:none}\\n.share-card .card-bg{fill:#0B0E13}\\n.share-card .card-line{stroke:#232C3A;fill:none}\\n.share-card .t-disp-44{font-family:\\"Archivo Variable\\", sans-serif;font-size:44px;font-weight:760;font-stretch:125%;letter-spacing:.02em;text-transform:uppercase}\\n.share-card .t-disp-28{font-family:\\"Archivo Variable\\", sans-serif;font-size:28px;font-weight:720;font-stretch:125%;letter-spacing:.06em;text-transform:uppercase}\\n.share-card .t-mono-64{font-family:\\"JetBrains Mono Variable\\", monospace;font-size:64px;font-weight:600;letter-spacing:0;text-transform:none;font-variant-numeric:tabular-nums slashed-zero}\\n.share-card .t-mono-44{font-family:\\"JetBrains Mono Variable\\", monospace;font-size:44px;font-weight:600;letter-spacing:0;text-transform:none;font-variant-numeric:tabular-nums slashed-zero}\\n.share-card .t-mono-20{font-family:\\"JetBrains Mono Variable\\", monospace;font-size:20px;font-weight:500;letter-spacing:0;text-transform:none;font-variant-numeric:tabular-nums slashed-zero}\\n.share-card .t-mono-16{font-family:\\"JetBrains Mono Variable\\", monospace;font-size:16px;font-weight:500;letter-spacing:0;text-transform:none;font-variant-numeric:tabular-nums slashed-zero}\\n.share-card .t-mono-14{font-family:\\"JetBrains Mono Variable\\", monospace;font-size:14px;font-weight:400;letter-spacing:0;text-transform:none;font-variant-numeric:tabular-nums slashed-zero}\\n.share-card .t-mono-12{font-family:\\"JetBrains Mono Variable\\", monospace;font-size:12px;font-weight:500;letter-spacing:.08em;text-transform:uppercase;font-variant-numeric:tabular-nums slashed-zero}\\n.share-card .card-brand{fill:#D8A443}\\n.share-card .card-muted{fill:#B0B7C4}\\n.share-card .card-faint{fill:#8D97AA}\\n.share-card .m-solid{fill:#D8A443;color:#D8A443}\\n.share-card .m-hollow{fill:#0B0E13;stroke:#D8A443;stroke-width:1.5}\\n.share-card .m-hatch{fill:url(#kit-hatch)}\\n.share-card .m-ref{fill:none;stroke:#8D97AA;stroke-width:1;stroke-dasharray:2 2}\\n.share-card .m-axis{fill:none;stroke:#69758C;stroke-width:1}\\n.share-card .m-stroke{fill:none;stroke:currentColor}\\n.share-card .kit-hatch-line{stroke:#8D97AA;stroke-width:1}\\n.share-card .card-seal{color:#D8A443}\\n.share-card .seal--flagged{color:#F0705A}\\n.share-card .seal-ring{fill:none;stroke:currentColor}\\n.share-card .seal-disc{fill:none}\\n.share-card .seal-text{fill:currentColor}\\n.share-card .seal-band{letter-spacing:.08em;text-transform:uppercase}\\n.share-card .seal-ringtext{display:inline;fill:currentColor;font-family:\\"JetBrains Mono Variable\\", monospace;font-size:12px;font-weight:500;letter-spacing:.08em;text-transform:uppercase;font-variant-numeric:tabular-nums slashed-zero}\\n.share-card .seal--struck{animation:none}\\n.share-card .seal--struck .seal-disc{fill:currentColor}\\n.share-card .seal--struck .seal-text{fill:#0B0E13}\\n.share-card .seal-outline{fill:none;stroke:currentColor;stroke-width:1}\\n.share-card .seal-dash{fill:none;stroke:currentColor;stroke-width:1.5}"}</script>
+<h3 class="rp-h3 tag">Employer export</h3>
+<p class="t-serif-16">Not written. Run again with --export-for-employer to write it. It is unsigned and marked as self-reported.</p>
+<p class="t-mono-14 c-muted">config · core · coverage 2 · dimensions 7 · exclusions · exposure · forensics · identity · omitted · otherProjects · overall · personas 1 · projects 3 · reference · repoSignals · risk · schema · signals · stack</p>
+<details class="rp-more" data-print="skip">
+<summary class="t-mono-14">Every byte of it: 14,369 bytes</summary>
+<pre>27065 f7627d0ce0fed58777dfed3c0552618e3f00263f04a3893b5925efdded7c624d</pre>
+</details>
+</section>
+<section class="chapter" id="method" aria-labelledby="method-h">
+<h2 class="t-disp-28" id="method-h">Method</h2>
+<h3 class="rp-h3 tag">Privacy</h3>
+<ul class="rp-list t-serif-16">
+<li>ai-practice reads your local agent history files, which contain your prompts, replies and code, in memory to count things.</li>
+<li>It keeps none of the text, never opens credential files, and makes no network requests.</li>
+<li>Mixed files such as ~/.claude.json are parsed in memory and only allowlisted fields are kept.</li>
+<li>In the git repositories your sessions ran in, it reads commit metadata and a short list of config files (see --explain), never source files; --no-repo-signals turns this off.</li>
+<li>Your report stays on this machine and shows the real names of your projects and of your own skills, commands and MCP servers; --anonymize replaces them with labels.</li>
+<li>Nothing is shared: a share card or an employer export is written only when you ask for one, and the report&#39;s Share section shows every field of the card and every byte of the export.</li>
+</ul>
+<h3 class="rp-h3 tag">Never opened</h3>
+<ul class="rp-list t-mono-14">
+<li>auth.json and other credential files, *.key, *.keychain, *.kdbx</li>
+<li>Copilot&#39;s apps.json and hosts.json</li>
+<li>account, token and credential tables in any store</li>
+<li>the system keychain</li>
+</ul>
+<h3 class="rp-h3 tag">Two windows</h3>
+<p class="t-serif-16">The detail window is what tools keep in full: transcripts and rollouts, usually the last weeks. Every score is read from it.</p>
+<p class="t-serif-16">The lifetime window is what tools keep for months: prompt histories and indexes, with counts and dates only. The two are shown side by side and never added up.</p>
+<h3 class="rp-h3 tag">Scoring</h3>
+<p class="t-serif-16">Each component is transformed and compared with reference v0, a published table of a regular and a strong user. The reference is a set of stated assumptions, not a measured population: a score of 50 is its middle.</p>
+<p class="t-serif-16">A component counts for at most 3 reference standard deviations, so one unusual signal cannot set a whole dimension.</p>
+<p class="t-serif-16">Scores are pulled towards the middle when evidence is thin, and a dimension below its minimum evidence is not scored at all.</p>
+<p class="t-serif-16">An interval is the middle 95% of the scores of resampled sessions, taken over the resamples in which the dimension could be scored, and extended to the score where the score falls outside it.</p>
+<p class="t-serif-16">Confidence is low, medium or high at 1, 3 or 10 times the minimum evidence, over at least 1, 3 or 6 weeks. The overall needs three dimensions at medium confidence.</p>
+<h3 class="rp-h3 tag">Dimensions, as implemented</h3>
+<div class="scroll-x">
+<table class="rp-table">
+<thead>
+<tr>
+<th>Dimension</th>
+<th>Formula</th>
+<th>Minimum evidence</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Leverage</td>
+<td>
+<code>0.6 z(sticky actions per typed turn, log2) + 0.4 z(90th percentile successful run)</code>
+</td>
+<td>60 typed turns, 5 sessions and 10 days</td>
+</tr>
+<tr>
+<td>Orchestration</td>
+<td>
+<code>0.35 z(share of windows with two sessions) + 0.30 z(finished subagents per episode) + 0.20 z(scripted runs per week) + 0.15 z(background share)</code>
+</td>
+<td>14 days and 20 episodes</td>
+</tr>
+<tr>
+<td>Steering</td>
+<td>
+<code>0.5 z(minus the share of briefs corrected) + 0.5 z(early, substantive interrupts)</code>
+</td>
+<td>30 follow-up turns</td>
+</tr>
+<tr>
+<td>Verification</td>
+<td>
+<code>0.5 z(edit work checked after the last edit) + 0.3 z(failing checks closed) + 0.2 z(guardrails per active repo)</code>
+</td>
+<td>20 edit turns</td>
+</tr>
+<tr>
+<td>Delivery</td>
+<td>
+<code>0.5 z(edit episodes to commit or PR within 24 h) + 0.35 z(minus rework within 72 h) + 0.15 z(PRs per week)</code>
+</td>
+<td>10 edit episodes in git repos</td>
+</tr>
+<tr>
+<td>Context</td>
+<td>
+<code>0.35 z(active repos with maintained instruction files) + 0.35 z(artifacts in use, weighted by provenance) + 0.15 z(deliberate resets) + 0.15 z(brief structure)</code>
+</td>
+<td>20 episodes or 3 active repos</td>
+</tr>
+<tr>
+<td>Judgment</td>
+<td>
+<code>0.4 z(deliberate switches per week) + 0.4 z(rho of model tier and task size) + 0.2 z(minus tokens per landed change)</code>
+</td>
+<td>30 episodes with a known model and effort</td>
+</tr>
+</tbody>
+</table>
+</div>
+<h3 class="rp-h3 tag">Limits</h3>
+<ul class="rp-list t-serif-16">
+<li>Usage counters of skills and plugins carry no dates, so a date range cannot limit how many artifacts are in use.</li>
+<li>Prompt intent is read from English opening words.</li>
+<li>Cost per landed change follows how often you commit, and rework reads commit messages (revert, fixup!, fix:).</li>
+<li>When a project is left out, the file-time check still counts its trace files, as a number only.</li>
+<li>A hard link to a file outside a repository cannot be told from a file inside it.</li>
+<li>Opening a tool&#39;s SQLite store while the tool runs can make SQLite create or refresh its small -shm file beside it.</li>
+<li>Two spliced Codex accounts whose limit windows reset at different times are not caught by the usage-limit check.</li>
+</ul>
+<details class="rp-more">
+<summary class="t-mono-14">Reference v0, component by component</summary>
+<div class="scroll-x">
+<table class="rp-table">
+<thead>
+<tr>
+<th>Component</th>
+<th>Dimension</th>
+<th>Transform</th>
+<th class="num">p50</th>
+<th class="num">p90</th>
+<th>Why these values</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Sticky work per turn</td>
+<td>Leverage</td>
+<td>identity</td>
+<td class="num">2.5000</td>
+<td class="num">4.2000</td>
+<td>about 8 attributable actions per typed turn with 4 in 5 sticking; about 24 incl. subagent work with 9 in 10</td>
+</tr>
+<tr>
+<td>Longest successful runs</td>
+<td>Leverage</td>
+<td>log1p</td>
+<td class="num">2.7726</td>
+<td class="num">3.9318</td>
+<td>the 90th-percentile successful run is 15 actions for a regular user, 50 for a strong one</td>
+</tr>
+<tr>
+<td>Parallel sessions</td>
+<td>Orchestration</td>
+<td>logit</td>
+<td class="num">−2.1972</td>
+<td class="num">−0.4055</td>
+<td>1 in 10 active ten-minute windows have two sessions working; 4 in 10</td>
+</tr>
+<tr>
+<td>Subagents per episode</td>
+<td>Orchestration</td>
+<td>log1p</td>
+<td class="num">0.4055</td>
+<td class="num">1.3863</td>
+<td>a finished subagent every second episode; three per episode</td>
+</tr>
+<tr>
+<td>Scripted runs per week</td>
+<td>Orchestration</td>
+<td>log1p</td>
+<td class="num">0.6931</td>
+<td class="num">2.5649</td>
+<td>one scripted run per active week; a dozen</td>
+</tr>
+<tr>
+<td>Background share</td>
+<td>Orchestration</td>
+<td>logit</td>
+<td class="num">−2.1972</td>
+<td class="num">0.0000</td>
+<td>1 in 10 child runs in the background; half</td>
+</tr>
+<tr>
+<td>Checked after the last edit</td>
+<td>Verification</td>
+<td>logit</td>
+<td class="num">−0.4055</td>
+<td class="num">1.0986</td>
+<td>4 in 10 code-edit turns checked after the last edit; 3 in 4</td>
+</tr>
+<tr>
+<td>Failing checks closed</td>
+<td>Verification</td>
+<td>logit</td>
+<td class="num">0.6931</td>
+<td class="num">1.9924</td>
+<td>two thirds of failing checks pass later in the episode; nearly 9 in 10</td>
+</tr>
+<tr>
+<td>Guardrails per repo</td>
+<td>Verification</td>
+<td>logit</td>
+<td class="num">−0.6931</td>
+<td class="num">1.3863</td>
+<td>one of three guardrails per active repo; most of them</td>
+</tr>
+<tr>
+<td>Briefs needing correction</td>
+<td>Steering</td>
+<td>logit</td>
+<td class="num">1.7346</td>
+<td class="num">2.7515</td>
+<td>15% of briefs need a correction next; 6%</td>
+</tr>
+<tr>
+<td>Early, substantive interrupts</td>
+<td>Steering</td>
+<td>logit</td>
+<td class="num">0.0000</td>
+<td class="num">1.2657</td>
+<td>half of interrupts are early, substantive redirects; nearly 4 in 5</td>
+</tr>
+<tr>
+<td>Maintained instruction files</td>
+<td>Context</td>
+<td>logit</td>
+<td class="num">−0.4055</td>
+<td class="num">1.7346</td>
+<td>4 in 10 active repos keep a maintained instruction file; 85%</td>
+</tr>
+<tr>
+<td>Artifacts in use</td>
+<td>Context</td>
+<td>log1p</td>
+<td class="num">1.3863</td>
+<td class="num">2.3979</td>
+<td>three provenance-weighted artifacts in use (two own skills plus a few installed); ten</td>
+</tr>
+<tr>
+<td>Deliberate resets</td>
+<td>Context</td>
+<td>logit</td>
+<td class="num">−0.6931</td>
+<td class="num">0.6931</td>
+<td>a third of compactions and episode starts are deliberate; two thirds</td>
+</tr>
+<tr>
+<td>Brief structure</td>
+<td>Context</td>
+<td>logit</td>
+<td class="num">−0.4055</td>
+<td class="num">0.6190</td>
+<td>task briefs meet 2 of the 5 structure marks; more than 3</td>
+</tr>
+<tr>
+<td>Deliberate switches per week</td>
+<td>Judgment</td>
+<td>log1p</td>
+<td class="num">0.6931</td>
+<td class="num">1.7047</td>
+<td>one deliberate model or effort switch per active week; four to five</td>
+</tr>
+<tr>
+<td>Tier matches task size</td>
+<td>Judgment</td>
+<td>atanh</td>
+<td class="num">0.1511</td>
+<td class="num">0.4847</td>
+<td>weak tier-to-size match (rho 0.15); clear (rho 0.45)</td>
+</tr>
+<tr>
+<td>Tokens per landed change</td>
+<td>Judgment</td>
+<td>log1p</td>
+<td class="num">−13.3047</td>
+<td class="num">−12.2061</td>
+<td>600k fresh tokens per landed commit or PR; 200k</td>
+</tr>
+<tr>
+<td>Landed within a day</td>
+<td>Delivery</td>
+<td>logit</td>
+<td class="num">−0.2007</td>
+<td class="num">1.3863</td>
+<td>45% of edit episodes reach a commit or PR within a day; 80%</td>
+</tr>
+<tr>
+<td>Reworked within 72 h</td>
+<td>Delivery</td>
+<td>logit</td>
+<td class="num">1.9924</td>
+<td class="num">2.9444</td>
+<td>12% of commits reverted or fixed up on the same files within 72 h; 5%</td>
+</tr>
+<tr>
+<td>PRs per week</td>
+<td>Delivery</td>
+<td>log1p</td>
+<td class="num">0.6931</td>
+<td class="num">1.7918</td>
+<td>one PR per active week; five</td>
+</tr>
+</tbody>
+</table>
+</div>
+</details>
+<div data-print="skip">
+<h3 class="rp-h3 tag">Sources, one by one</h3>
+<details class="rp-more">
+<summary class="t-mono-14">Claude Code: claude-code.transcripts, ok</summary>
+<h4 class="tag">Reads</h4>
+<ul class="rp-list t-mono-14">
+<li>&lt;claude&gt;/projects/*/*.jsonl — session transcripts</li>
+<li>&lt;claude&gt;/projects/*/&lt;session&gt;/subagents/agent-*.jsonl and agent-*.meta.json — subagent transcripts</li>
+<li>&lt;claude&gt;/projects/*/&lt;session&gt;/subagents/workflows/wf_*/agent-*.jsonl and agent-*.meta.json — workflow agents</li>
+<li>&lt;claude&gt;/projects/*/&lt;session&gt;/workflows/*.json — workflow run summaries (duration only)</li>
+<li>&lt;claude&gt;/settings.json — cleanupPeriodDays only</li>
+</ul>
+<h4 class="tag">Never keeps or never reads</h4>
+<ul class="rp-list t-mono-14">
+<li>prompt, reply, tool input/output and file text are parsed in memory for counts and never kept</li>
+<li>api-request, api-request-blob and file-history-* lines are skipped before parsing</li>
+<li>ai-title, last-prompt and queued-prompt text; agent meta description, name and workflowPhase; workflow scripts</li>
+<li>&lt;session&gt;/tool-results/, &lt;session&gt;/workflows/scripts/, subagents/workflows/wf_*/journal.jsonl</li>
+</ul>
+</details>
+<details class="rp-more">
+<summary class="t-mono-14">Claude Code: claude-code.history, ok</summary>
+<h4 class="tag">Reads</h4>
+<ul class="rp-list t-mono-14">
+<li>&lt;claude&gt;/history.jsonl — one line per prompt typed at the CLI prompt, kept for months: display, timestamp, sessionId, and project only as its keyed hash (the project key)</li>
+</ul>
+<h4 class="tag">Never keeps or never reads</h4>
+<ul class="rp-list t-mono-14">
+<li>prompt text (display) is parsed in memory for intent, features and a keyed hash, and never kept</li>
+<li>pastedContents is only tested for having entries; pasted text, images and their hashes are never read</li>
+<li>project (the working directory of each prompt) is never kept: only its keyed hash, the key its sessions carry</li>
+</ul>
+</details>
+<details class="rp-more">
+<summary class="t-mono-14">Claude Code: claude-code.stats, not read</summary>
+<h4 class="tag">Reads</h4>
+<ul class="rp-list t-mono-14">
+<li>&lt;claude&gt;/stats-cache.json — version, dailyActivity (messages, sessions, tool calls per day), dailyModelTokens (tokens per model per day)</li>
+</ul>
+<h4 class="tag">Never keeps or never reads</h4>
+<ul class="rp-list t-mono-14">
+<li>longestSession, modelUsage, hourCounts, firstSessionDate and the totals are parsed with the file and dropped</li>
+</ul>
+</details>
+<details class="rp-more">
+<summary class="t-mono-14">Claude Code: claude-code.config, ok</summary>
+<h4 class="tag">Reads</h4>
+<ul class="rp-list t-mono-14">
+<li>~/.claude.json ($CLAUDE_CONFIG_DIR/.claude.json when set) — promptQueueUseCount, firstStartTime, lastPlanModeUse, skillUsage and pluginUsage counts, MCP server names, oauthAccount.accountUuid (kept only as a keyed hash)</li>
+<li>&lt;claude&gt;/settings.json — hooks: event names, and each hook command classified in memory as test/build/lint/typecheck</li>
+<li>&lt;claude&gt;/plugins/installed_plugins.json — installed plugin ids</li>
+<li>~/.agents/.skill-lock.json — names of the skills it installed</li>
+<li>&lt;claude&gt;/skills/*/SKILL.md, &lt;claude&gt;/commands/*.md, &lt;claude&gt;/agents/*.md — names only; the files are not opened</li>
+<li>&lt;claude&gt;/projects/*/memory/*.md — counted; the files are not opened</li>
+</ul>
+<h4 class="tag">Never keeps or never reads</h4>
+<ul class="rp-list t-mono-14">
+<li>~/.claude.json is parsed in memory; everything outside the fields above is dropped, including oauthAccount.emailAddress and the other account fields</li>
+<li>MCP server definitions (command, args, env, url, headers); project paths are never kept, only their keyed hashes on per-project servers</li>
+<li>hook command text, skill, command, agent and memory file contents</li>
+</ul>
+</details>
+<details class="rp-more">
+<summary class="t-mono-14">Codex: codex.rollouts, not read</summary>
+<h4 class="tag">Reads</h4>
+<ul class="rp-list t-mono-14">
+<li>&lt;codex&gt;/sessions/**/rollout-*.jsonl — one rollout per thread (session metadata, turns, messages, tool calls, token counts)</li>
+<li>&lt;codex&gt;/archived_sessions/**/rollout-*.jsonl — archived threads, read the same way</li>
+</ul>
+<h4 class="tag">Never keeps or never reads</h4>
+<ul class="rp-list t-mono-14">
+<li>prompt, reply, tool input and output, command and patch text are parsed in memory for counts and never kept</li>
+<li>reasoning, tool outputs, developer and assistant messages, world state, per-response token records and image-generation results are skipped before parsing</li>
+<li>base instructions, AGENTS.md and environment context, agent nicknames and paths, git remotes and commit hashes are parsed in memory and never kept</li>
+</ul>
+</details>
+<details class="rp-more">
+<summary class="t-mono-14">Codex: codex.threads, not read</summary>
+<h4 class="tag">Reads</h4>
+<ul class="rp-list t-mono-14">
+<li>&lt;codex&gt;/state_&lt;N&gt;.sqlite (highest N) — threads: id, source, originator, model, reasoning effort, approval mode, sandbox policy type, token total, created/updated times, CLI version, cwd, and whether the git columns are set; thread_spawn_edges: parent and child thread ids</li>
+<li>&lt;codex&gt;/thread_history_&lt;N&gt;.sqlite (highest N) — thread_turns: thread id, status, start and end time, duration</li>
+</ul>
+<h4 class="tag">Never keeps or never reads</h4>
+<ul class="rp-list t-mono-14">
+<li>threads.first_user_message, title, preview and name, agent nicknames and paths, rollout paths, creator ids and the git commit, branch and remote are never selected (git columns are only tested for presence, inside SQL)</li>
+<li>a subagent thread&#39;s source JSON is parsed in memory and only its parent thread id, depth and role are kept; the agent path and nickname inside it are parsed but never kept</li>
+<li>sandbox policies are parsed in memory for their type; their paths are never kept</li>
+<li>thread_items (message, command and output JSON), thread_turns.error_json and every other table and store (logs, goals, memories, queue)</li>
+</ul>
+</details>
+<details class="rp-more">
+<summary class="t-mono-14">Codex: codex.history, not read</summary>
+<h4 class="tag">Reads</h4>
+<ul class="rp-list t-mono-14">
+<li>&lt;codex&gt;/history.jsonl — one line per prompt typed in the CLI, kept after rollouts are pruned: session_id, ts, text</li>
+</ul>
+<h4 class="tag">Never keeps or never reads</h4>
+<ul class="rp-list t-mono-14">
+<li>prompt text is parsed in memory for intent, features and a keyed hash, and never kept</li>
+</ul>
+</details>
+<details class="rp-more">
+<summary class="t-mono-14">Codex: codex.config, not read</summary>
+<h4 class="tag">Reads</h4>
+<ul class="rp-list t-mono-14">
+<li>&lt;codex&gt;/config.toml — section headers only: [profiles.&lt;name&gt;], [mcp_servers.&lt;name&gt;], [plugins.&lt;id&gt;]</li>
+<li>&lt;codex&gt;/plugins/cache/&lt;marketplace&gt;/&lt;plugin&gt;/ — installed plugin ids (folder names)</li>
+<li>&lt;codex&gt;/skills/&lt;name&gt;/SKILL.md — names only; &lt;home&gt;/.agents/.skill-lock.json — names of the skills it installed</li>
+<li>&lt;codex&gt;/memories/*.md — counted; the files are not opened</li>
+</ul>
+<h4 class="tag">Never keeps or never reads</h4>
+<ul class="rp-list t-mono-14">
+<li>config.toml values: settings, MCP commands, arguments, environment and headers, project paths and trust levels</li>
+<li>skill, plugin and memory file contents; bundled skills (skills/.system); config.toml backups</li>
+</ul>
+</details>
+<details class="rp-more">
+<summary class="t-mono-14">Copilot: copilot.vscode, not read</summary>
+<h4 class="tag">Reads</h4>
+<ul class="rp-list t-mono-14">
+<li>&lt;VS Code user&gt;/workspaceStorage/*/chatSessions/*.jsonl — chat session journals (VS Code 1.109+), replayed in memory (Code, Code - Insiders, VSCodium)</li>
+<li>&lt;VS Code user&gt;/workspaceStorage/*/chatSessions/*.json — older chat sessions, one JSON document each (up to 64 MiB)</li>
+<li>&lt;VS Code user&gt;/globalStorage/emptyWindowChatSessions/*.{jsonl,json} — chat sessions of windows without a folder</li>
+<li>&lt;VS Code user&gt;/workspaceStorage/*/workspace.json — the folder of the workspace, kept only as a keyed project hash</li>
+<li>&lt;VS Code user&gt;/globalStorage/github.copilot-chat/session-store.db — sessions: id, cwd, created and updated times; turns: session id and time</li>
+<li>VS Code&#39;s bundled extensions/copilot* and ~/.vscode/extensions/github.copilot* — folder names only, to tell whether Copilot is installed</li>
+</ul>
+<h4 class="tag">Never keeps or never reads</h4>
+<ul class="rp-list t-mono-14">
+<li>github-copilot/apps.json and hosts.json (the JetBrains and Neovim plugins&#39; OAuth tokens): never listed in results, stat&#39;ed or opened</li>
+<li>message text, tool messages, terminal commands and output, edit contents and file URIs are parsed in memory; only intent, features, a keyed hash, command categories and file extensions are kept</li>
+<li>custom titles, requester names and avatars, the draft input and selected-model account (inputState), attachments (variableData), references, editedFileEvents, result metadata (rendered prompts, tool rounds, thinking), repoData and pending requests</li>
+<li>session-store.db: turns.user_message and assistant_response, sessions.summary, repository, branch, agent_name and agent_description, and the checkpoints, session_files, session_refs and search index tables</li>
+<li>the extension&#39;s transcript copies (&lt;workspace&gt;/GitHub.copilot-chat/transcripts/)</li>
+</ul>
+</details>
+<details class="rp-more">
+<summary class="t-mono-14">Copilot: copilot.cli, not read</summary>
+<h4 class="tag">Reads</h4>
+<ul class="rp-list t-mono-14">
+<li>&lt;home&gt;/.copilot/session-state/*/events.jsonl — Copilot CLI session events: session start, user messages, turns, tool executions, aborts, models</li>
+<li>&lt;home&gt;/.copilot/session-store.db — sessions: id, cwd, created and updated times; turns: session id and time</li>
+</ul>
+<h4 class="tag">Never keeps or never reads</h4>
+<ul class="rp-list t-mono-14">
+<li>message content, tool arguments and results are parsed in memory; only intent, features, a keyed hash, command categories, exit codes and file extensions are kept</li>
+<li>session-store.db: turn texts, session summaries, repository, branch and agent fields, checkpoints, file and ref tables, the search index</li>
+<li>&lt;home&gt;/.copilot/config.json, logs/, ide/ and any credential store</li>
+</ul>
+</details>
+<details class="rp-more">
+<summary class="t-mono-14">Copilot: copilot.jetbrains, not read</summary>
+<h4 class="tag">Reads</h4>
+<ul class="rp-list t-mono-14">
+<li>&lt;config&gt;/github-copilot/&lt;ide&gt;/chat-*-sessions/*nitrite.db — counted and sized only; the Nitrite stores are not decoded yet</li>
+</ul>
+<h4 class="tag">Never keeps or never reads</h4>
+<ul class="rp-list t-mono-14">
+<li>github-copilot/apps.json and hosts.json (the JetBrains and Neovim plugins&#39; OAuth tokens): never listed in results, stat&#39;ed or opened</li>
+<li>the contents of the Nitrite chat stores</li>
+</ul>
+</details>
+<details class="rp-more">
+<summary class="t-mono-14">Cursor: cursor.ide, not read</summary>
+<h4 class="tag">Reads</h4>
+<ul class="rp-list t-mono-14">
+<li>&lt;Cursor user&gt;/globalStorage/state.vscdb, table cursorDiskKV, keys composerData:* (by key range) — created and updated times, agent flag and mode, model setting, subagent marker and launch id, sub-composer ids, message counts, and the bubble ids it lists (its header list)</li>
+<li>&lt;Cursor user&gt;/globalStorage/state.vscdb, table cursorDiskKV, keys bubbleId:&lt;composer&gt;:* of composers updated in the detail window (90 days, or since --since), by each composer&#39;s key range, only the bubbles its header list names — message type, time, model, whether an error is recorded; for tools: name, numeric id, status, the person&#39;s decision, call id, and from the params only the command line, target file and MCP server, from the result only the exit code; the text of the person&#39;s messages</li>
+<li>&lt;Cursor user&gt;/{globalStorage,workspaceStorage/*}/state.vscdb, table ItemTable — only aiService.prompts (presence), aiService.generations, composer.composerData and workbench.panel.aichat.view.aichat.chatdata, and only when cursorDiskKV holds no composer (older Cursor)</li>
+</ul>
+<h4 class="tag">Never keeps or never reads</h4>
+<ul class="rp-list t-mono-14">
+<li>ItemTable: no key but the four legacy ones, each by exact key and only when cursorDiskKV holds no composer — never by pattern, so the account&#39;s tokens (cursorAuth/*) and every other setting are never selected</li>
+<li>cursorDiskKV values are never selected whole: fields are extracted inside SQLite; message text, the command line and the file path are parsed in memory, and only intent, features, a keyed hash, command categories and file extensions are kept</li>
+<li>assistant text, thinking blocks, code blocks, diffs, attached files and context, tool params and results beyond the four fields above, composer names, subtitles and git worktree fields</li>
+<li>every other key family of cursorDiskKV (agentKv, checkpointId, codeBlockDiff, messageRequestContext, …) and the composerHeaders table</li>
+</ul>
+</details>
+<details class="rp-more">
+<summary class="t-mono-14">Cursor: cursor.tracking, not read</summary>
+<h4 class="tag">Reads</h4>
+<ul class="rp-list t-mono-14">
+<li>&lt;home&gt;/.cursor/ai-tracking/ai-code-tracking.db, table scored_commits — commit and scoring time, tab, composer and human lines added; the commit hash only to count a commit once</li>
+</ul>
+<h4 class="tag">Never keeps or never reads</h4>
+<ul class="rp-list t-mono-14">
+<li>scored_commits.commitMessage and branchName, the deleted and blank line counts and the AI percentages; commit hashes are never kept</li>
+<li>ai_code_hashes, tracked_file_content (file contents), ai_deleted_files, conversation_summaries (titles, summaries) and tracking_state</li>
+</ul>
+</details>
+<details class="rp-more">
+<summary class="t-mono-14">Cursor: cursor.agent-cli, not read</summary>
+<h4 class="tag">Reads</h4>
+<ul class="rp-list t-mono-14">
+<li>&lt;home&gt;/.cursor/projects/*/agent-transcripts/**.{jsonl,txt} — counted and sized; JSONL lines counted, never parsed</li>
+<li>&lt;home&gt;/.cursor/chats/*/*/store.db and &lt;config&gt;/cursor/chats/*/*/store.db — counted and sized; rows of the blobs table counted</li>
+</ul>
+<h4 class="tag">Never keeps or never reads</h4>
+<ul class="rp-list t-mono-14">
+<li>transcript contents and blob contents (the formats are not decoded yet)</li>
+<li>the chat stores&#39; meta table (it holds a blob encryption key), prompt_history.json, cli-config.json, mcp.json, plans, skills and every other file under ~/.cursor</li>
+</ul>
+</details>
+<details class="rp-more">
+<summary class="t-mono-14">Antigravity: antigravity.cli, not read</summary>
+<h4 class="tag">Reads</h4>
+<ul class="rp-list t-mono-14">
+<li>&lt;home&gt;/.gemini/antigravity-cli/conversation_summaries.db — per conversation: id, step count, last input and last change times, workspace folders (the first kept only as a keyed project hash), parent conversation id, nesting depth, whether it was killed; inside SQL only: whether a battle id is set, whether another fork won the battle, and the source mapped to an origin code</li>
+<li>&lt;home&gt;/.gemini/antigravity-cli/conversations/&lt;conversation&gt;.db, table steps — step type, status, whether error details are recorded (tested inside SQL); inside the step metadata the creation time and the called tool&#39;s name (kept only when it is a built-in tool name), and for run commands the command line (classified in memory, never kept) and exit code; blobs above 1 MiB stay in SQLite (only a metadata blob&#39;s first 64 bytes are read)</li>
+<li>&lt;home&gt;/.gemini/antigravity-cli/brain/&lt;conversation&gt;/.system_generated/logs/transcript.jsonl — record type, source, time, model, token counts, and the text of the person&#39;s explicit inputs</li>
+</ul>
+<h4 class="tag">Never keeps or never reads</h4>
+<ul class="rp-list t-mono-14">
+<li>conversation_summaries: title, preview, raw_summary, agent_name, status, project_id, app_data_dir and group_id are never selected, nor the values of battle_id, winning_conversation_id and source (used inside SQL only)</li>
+<li>steps: error_details (only tested for presence inside SQL), permissions, task_details, render_info, and the payloads of every step but run commands are never selected; the step metadata and command payloads are parsed in memory for the fields above only — the arguments of every call but a run_command&#39;s, tool summaries, model usage, the command&#39;s working folder and output are dropped</li>
+<li>the other tables of the conversation stores (gen_metadata, trajectory_meta, trajectory_metadata_blob, executor_metadata, battle_mode_infos, parent_references)</li>
+<li>transcript records are parsed in memory: model replies, thinking, tool calls, errors and media are dropped; an input&#39;s text is used for intent, features and a keyed hash, and never kept</li>
+<li>transcript_full.jsonl and every other file under brain/ (chunks, steps, messages, media, tasks, scratch, uploads); settings.json, the state and summary .pb/.pbtxt files, log/, cache/, annotations/, implicit/, knowledge/, presence/, plugin_data/</li>
+</ul>
+</details>
+<details class="rp-more">
+<summary class="t-mono-14">Antigravity: antigravity.history, not read</summary>
+<h4 class="tag">Reads</h4>
+<ul class="rp-list t-mono-14">
+<li>&lt;home&gt;/.gemini/antigravity-cli/history.jsonl — one line per prompt or slash command typed in the CLI: display, timestamp, conversationId</li>
+</ul>
+<h4 class="tag">Never keeps or never reads</h4>
+<ul class="rp-list t-mono-14">
+<li>display text is parsed in memory for intent, features and a keyed hash, and never kept; the workspace paths are never kept, only their keyed project hashes</li>
+</ul>
+</details>
+<details class="rp-more">
+<summary class="t-mono-14">Antigravity: antigravity.ide, not read</summary>
+<h4 class="tag">Reads</h4>
+<ul class="rp-list t-mono-14">
+<li>&lt;Antigravity user&gt;/globalStorage/state.vscdb and &lt;Antigravity IDE user&gt;/globalStorage/state.vscdb, table ItemTable — only the value of antigravityUnifiedStateSync.trajectorySummaries, by exact key: per conversation its id, step count, creation and last change times, and its first workspace folder (kept only as a keyed project hash)</li>
+</ul>
+<h4 class="tag">Never keeps or never reads</h4>
+<ul class="rp-list t-mono-14">
+<li>ItemTable: no key but antigravityUnifiedStateSync.trajectorySummaries, and never by pattern — antigravityUnifiedStateSync.oauthToken, antigravityAuthStatus (the account) and every other setting are never selected</li>
+<li>the trajectories&#39; titles, status, latest steps, annotations, battle details and metadata are decoded with the value and dropped</li>
+<li>state.vscdb.backup, storage.json and workspaceStorage/</li>
+</ul>
+</details>
+<details class="rp-more">
+<summary class="t-mono-14">Antigravity: antigravity.brain, not read</summary>
+<h4 class="tag">Reads</h4>
+<ul class="rp-list t-mono-14">
+<li>&lt;home&gt;/.gemini/antigravity/brain/&lt;conversation&gt;/{task,implementation_plan,walkthrough}.md and &lt;home&gt;/.gemini/antigravity-cli/brain/&lt;conversation&gt;/… — existence and last modification time only</li>
+</ul>
+<h4 class="tag">Never keeps or never reads</h4>
+<ul class="rp-list t-mono-14">
+<li>the plan artifacts&#39; contents (the files are never opened) and every other file under brain/</li>
+</ul>
+</details>
+</div>
+<h3 class="rp-h3 tag">Build</h3>
+<p class="t-mono-14">version 1.0.0-dev · core 1.0.0-dev · reference v0 · 40 resamples · seed 24301 · time zone UTC</p>
+<p class="t-serif-16">This page makes no requests; its own policy forbids them:</p>
+<p class="t-mono-14 rp-break">
+<code>default-src &#39;none&#39;; script-src &#39;sha256-…&#39;; style-src &#39;sha256-…&#39;; img-src data:; font-src data:; base-uri &#39;none&#39;; form-action &#39;none&#39;</code>
+</p>
+<h3 class="rp-h3 tag">Typefaces</h3>
+<p class="t-mono-14 rp-break">Archivo: Copyright 2020 The Archivo Project Authors (https://github.com/Omnibus-Type/Archivo), SIL Open Font License 1.1</p>
+<details class="rp-more" data-print="skip" data-license="Archivo">
+<summary class="t-mono-14">License text</summary>
+<pre>4567 9e609958a931c03d728589673dea2b46157feca0c95d1d8ec211ee7854d45544</pre>
+</details>
+<p class="t-mono-14 rp-break">JetBrains Mono: Copyright 2020 The JetBrains Mono Project Authors (https://github.com/JetBrains/JetBrainsMono), SIL Open Font License 1.1</p>
+<details class="rp-more" data-print="skip" data-license="JetBrains Mono">
+<summary class="t-mono-14">License text</summary>
+<pre>4588 0af90eb35527dda3e669200999ea6fd6a39bc212ec33e589567890eb824b2c1a</pre>
+</details>
+<p class="t-mono-14 rp-break">Newsreader: Copyright 2020 The Newsreader Project Authors (http://github.com/productiontype/Newsreader), SIL Open Font License 1.1</p>
+<details class="rp-more" data-print="skip" data-license="Newsreader">
+<summary class="t-mono-14">License text</summary>
+<pre>4584 ffc0ec4ae4d76e911f9b29f20876e542860aa7fa0c402f0a47eec2891a585710</pre>
+</details>
+</section>
+</main>
+</div>
+<footer class="rp-colophon t-mono-12">ai-practice-report v1.0.0-dev · core 1.0.0-dev · reference v0 · offline · github.com/build-with-bala/ai-practice-report</footer>
+</div>
+<div class="print-footer" aria-hidden="true">
+<span>AI Practice Report · No. FF41-AD54</span>
+</div>"
+`;

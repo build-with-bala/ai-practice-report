@@ -3,12 +3,15 @@
   "version": "1.0.0-dev",
   "type": "module",
   "exports": {
-    "./core": "./core/index.ts"
+    "./core": "./core/index.ts",
+    "./viz": "./core/viz/index.ts"
   },
   "scripts": {
     "test": "bun test",
     "typecheck": "tsc --noEmit",
-    "probe": "bun scripts/probe.ts"
+    "probe": "bun scripts/probe.ts",
+    "report": "bun app/cli.ts",
+    "build": "bun scripts/build.ts"
   },
   "devDependencies": {
     "@types/bun": "latest",
