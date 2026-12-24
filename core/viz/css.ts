@@ -238,7 +238,7 @@ function components(): string[] {
     // The note takes the rule's column, inset like the drawn axis (x 8 of 400), so their left edges meet.
     rule(".ledger-row__note", ["grid-area:note", "padding-left:2%", `color:${v("muted")}`]),
     rule(".ledger-row[open]>summary,.ledger-row>summary:hover", [`background:${v("raised")}`]),
-    rule(".ledger-components", ["margin:var(--s2) 0 var(--s4)", "overflow-x:auto", "overscroll-behavior-x:contain"]),
+    rule(".ledger-components", ["position:relative", "margin:var(--s2) 0 var(--s4)", "overflow-x:auto", "overscroll-behavior-x:contain"]),
     rule(".ledger-legend", ["display:flex", "flex-wrap:wrap", "align-items:center", "gap:var(--s2) var(--s5)", "margin-bottom:var(--s4)", ...MONO_12_CAPS, `color:${v("faint")}`]),
     rule(".ledger-legend>span", ["display:inline-flex", "align-items:center", "gap:var(--s2)"]),
     // seal

@@ -41,7 +41,7 @@ const mono = (px: number, weight: number, caps = false): string =>
 const display = (px: number, weight: number, tracking: string): string =>
   `font-family:${FONT_STACK.display};font-size:${px}px;font-weight:${weight};font-stretch:125%;letter-spacing:${tracking};text-transform:uppercase`;
 const rules: ReadonlyArray<readonly [string, string]> = [
-  ["text", `fill:${C.ink}`],
+  ["text", `fill:${C.ink}`], ["[hidden]", "display:none"],
   [".card-bg", `fill:${C.bg}`], [".card-line", `stroke:${C.rule};fill:none`],
   [".t-disp-44", display(44, 760, ".02em")], [".t-disp-28", display(28, 720, ".06em")],
   [".t-mono-64", mono(64, 600)], [".t-mono-44", mono(44, 600)], [".t-mono-20", mono(20, 500)], [".t-mono-16", mono(16, 500)], [".t-mono-14", mono(14, 400)], [".t-mono-12", mono(12, 500, true)],
@@ -79,12 +79,14 @@ const GROUP: Readonly<Record<CardField, (c: ShareCard) => string>> = {
 };
 
 /**
- * The card as SVG. A field that was not chosen is not in the file. `inline` is the preview in the report: no styles and no fonts of its own, since
- * the page carries `CARD_CSS`.
+ * The card as SVG. A field that was not chosen is not in the file. `inline` is the preview in the private report: no
+ * styles and no fonts of its own, since the page carries `CARD_CSS`; there `hidden` fields are drawn but not shown, so
+ * the reader can turn them on (a download leaves the hidden ones out).
  */
-export function shareCardSvg(card: ShareCard, fields: readonly CardField[], o: { fonts: "embed" | "none"; inline?: boolean }): string {
+export function shareCardSvg(card: ShareCard, fields: readonly CardField[], o: { fonts: "embed" | "none"; inline?: boolean; hidden?: readonly CardField[] }): string {
   const style = o.inline ? "" : `<style>${o.fonts === "embed" ? fontFaceCss({ families: ["display", "mono"] }) + "\n" : ""}${CARD_CSS}</style>${HATCH}`;
-  const groups = (Object.keys(GROUP) as CardField[]).filter((f) => fields.includes(f)).map((f) => `<g${attr("data-field", f)}>${GROUP[f](card)}</g>`).join("");
+  const groups = (Object.keys(GROUP) as CardField[]).filter((f) => fields.includes(f) || (o.inline && o.hidden?.includes(f)))
+    .map((f) => `<g${attr("data-field", f)}${fields.includes(f) ? "" : ' hidden=""'}>${GROUP[f](card)}</g>`).join("");
   return `<svg xmlns="http://www.w3.org/2000/svg" class="share-card" width="1200" height="630" viewBox="0 0 1200 630" role="img" aria-label="AI practice report share card">${style}`
     + '<rect class="card-bg" width="1200" height="630"/><path class="card-line" d="M56 562H1144"/>'
     + text(56, 96, "t-disp-28 card-brand", "AI practice report") + groups
