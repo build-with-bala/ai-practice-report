@@ -10,7 +10,8 @@
     "test": "bun test",
     "typecheck": "tsc --noEmit",
     "probe": "bun scripts/probe.ts",
-    "report": "bun app/cli.ts"
+    "report": "bun app/cli.ts",
+    "build": "bun scripts/build.ts"
   },
   "devDependencies": {
     "@types/bun": "latest",
