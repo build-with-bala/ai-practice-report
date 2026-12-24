@@ -21,7 +21,9 @@ import { PRINT_SCALE_PT, SPACE, THEMES, TYPE_SCALE, type ColorToken, type ThemeN
  *   `exhibit--thin`, `exhibit--empty`, `is-cited`), `cite`, `ledger` (`ledger-group`, `ledger-row`, `ledger-row--unscored`,
  *   `ledger-row__line`, `ledger-row__label`, `__rule`, `__value`, `__interval`, `__note`, `__dots`, `__window`, `ledger-components`,
  *   `ledger-legend`), `seal` (`seal--struck|provisional|flagged` on the seal's <svg>, `seal-ring`, `seal-disc`, `seal-text`,
- *   `seal-band`, `seal-outline`, `seal-dash`, `seal-ringtext`, `seal__meta`, `seal__interval`), `tree`, `dots`, `tag`, `keep-case`.
+ *   `seal-band`, `seal-outline`, `seal-dash`, `seal-ringtext`, `seal__meta`, `seal__interval`), `tree`, `dots`, `tag`, `keep-case`;
+ * - exhibit bodies `legend`, `bar` in `bars` (`bars__label`, `bars__value`), `stack` (`stack__labels`), `multiples`, `firsts`, `mark-text`,
+ *   tables `then-now` and `coverage`, and `print-chart`, the segments a `.scroll-x[data-print="wrap"]` chart prints as (chart.ts).
  */
 
 /**
@@ -46,7 +48,7 @@ export const KIT_CLASSES: readonly string[] = [
   "ledger-row__line", "ledger-row__interval", "ledger-row__note", "ledger-row__dots", "ledger-row__window", "ledger-components", "ledger-legend",
   "seal", "seal--struck", "seal--provisional", "seal--flagged", "seal-ring", "seal-disc", "seal-text", "seal-band", "seal-outline", "seal-dash",
   "seal-ringtext", "seal__meta", "seal__interval",
-  "tree",
+  "tree", "legend", "bar", "bars", "bars__label", "bars__value", "stack", "stack__labels", "multiples", "firsts", "mark-text", "then-now", "coverage", "print-chart",
 ];
 
 const kebab = (token: ColorToken): string => token.replace(/[A-Z]/g, (c) => "-" + c.toLowerCase()).replace(/(\d)$/, "-$1");
@@ -270,7 +272,32 @@ function components(): string[] {
     rule(".tree ol>li:last-child::before", ["bottom:auto", "height:.725em"]),
     rule(".tree ol>li::after", ["content:\"\"", "position:absolute", "left:0", "top:.725em", "width:var(--s4)", `border-top:1px solid ${v("axis")}`]),
     rule(".tree svg", ["display:inline-block", "vertical-align:middle", "margin-left:var(--s2)"]),
+    // exhibit bodies
+    rule(".legend", ["display:flex", "flex-wrap:wrap", "align-items:center", "gap:var(--s2) var(--s5)", "margin-top:var(--s4)", ...MONO_12_CAPS, `color:${v("faint")}`]),
+    rule(".legend>span,.mark-text", ["display:inline-flex", "align-items:center", "gap:var(--s2)"]),
+    rule(".mark-text", ["align-items:baseline", "white-space:nowrap"]),
+    rule(".bars", ["list-style:none", "margin:0", "padding:0", "display:grid", "gap:var(--s3)"]),
+    rule(".bars + .bars", ["margin-top:var(--s5)", "padding-top:var(--s5)", `border-top:1px solid ${v("rule")}`]),
+    rule(".bars>li", ["display:grid", "grid-template-columns:minmax(0,5fr) minmax(0,8fr) minmax(88px,3fr)", "align-items:center", "gap:var(--s4)"]),
+    rule(".bars__label", ["overflow-wrap:anywhere"]),
+    rule(".bars__value", ["display:inline-flex", "align-items:center", "gap:var(--s2)"]),
+    rule(".bars__value .icon", [`color:${v("vermilion")}`]),
+    rule(".bar", ["display:block", "width:100%", "height:6px"]),
+    rule(".stack", ["margin-top:var(--s5)"]),
+    rule(".stack .bar", ["height:8px"]),
+    rule(".stack__labels,.firsts", ["display:flex", "flex-wrap:wrap", "gap:var(--s1) var(--s5)", "margin:var(--s2) 0 0"]),
+    rule(".firsts", ["list-style:none", "padding:0", "margin-top:var(--s4)"]),
+    rule(".multiples", ["display:grid", "grid-template-columns:repeat(auto-fit,minmax(min(100%,280px),1fr))", "gap:var(--s6)"]),
+    rule(".multiples + *", ["margin-top:var(--s6)"]),
+    rule(".multiples h4", ["margin-bottom:var(--s3)"]),
+    rule(".multiples .bars>li", ["grid-template-columns:minmax(0,1fr) auto", "gap:var(--s1) var(--s3)"]),
+    rule(".multiples .bar", ["grid-row:2", "grid-column:1/-1"]),
+    rule(".then-now,.coverage", ["min-width:560px"]),
+    rule(".print-chart", ["display:none"]),
     media("(max-width:639px)", [
+      rule(".bars>li", ["grid-template-columns:minmax(0,1fr) auto", "gap:var(--s1) var(--s3)"]),
+      rule(".bars .bar", ["grid-row:2", "grid-column:1/-1"]),
+      rule(".bars>li>span:empty", ["display:none"]),
       rule(".page", ["padding:0 var(--s4) var(--s8)"]),
       rule(".chapter + .chapter", ["margin-top:var(--s8)"]),
       // Ledger rows stack: label, value and dots above; the rule with the window tag below.
@@ -343,7 +370,7 @@ function print(footerLeft: string): string[] {
       // SVG text is sized in user units and scales with its SVG (the seal prints at 48 mm), so a type role there keeps its screen size.
       ...TYPE_ROLES.map((r) => rule(`svg .${r.cls}`, [`font-size:${r.px}px`])),
       // The non-role text that the screen sets on the type scale.
-      rule(".tag,th,.skip-link,.kit-controls button,.rail a,.chapter-bar a,.ledger-legend", [`font-size:${printPt(12)}pt`]),
+      rule(".tag,th,.skip-link,.kit-controls button,.rail a,.chapter-bar a,.ledger-legend,.legend", [`font-size:${printPt(12)}pt`]),
       rule("table,.tree", [`font-size:${printPt(14)}pt`]),
       rule(".exhibit figcaption", [`font-size:${printPt(16)}pt`]),
       rule(".rail,.chapter-bar,.kit-controls,[data-print=\"skip\"]", ["display:none!important"]),
@@ -352,7 +379,13 @@ function print(footerLeft: string): string[] {
       rule(".chapter + .chapter", ["break-before:page", "margin-top:0"]),
       rule("figure.exhibit", ["break-inside:avoid", "outline:none"]),
       rule("tr,.ledger-row", ["break-inside:avoid"]),
-      // Only a marks-only SVG may scale to the column; a chart with text keeps its size and Task 7 gives it a print layout.
+      // Only a marks-only SVG may scale to the column; a chart with text prints as readable segments instead (chart.ts).
+      rule('.scroll-x[data-print="wrap"]', ["display:none"]),
+      rule(".print-chart", ["display:grid", "gap:var(--s1)"]),
+      rule(".legend", ["margin-top:var(--s2)"]),
+      rule(".exhibit figcaption", ["margin-top:var(--s3)"]),
+      rule(".print-chart>svg", ["display:block", "width:100%", "height:auto"]),
+      rule(".then-now,.coverage", ["min-width:0"]),
       rule('.scroll-x[data-print="fit"]>svg', ["min-width:0", "width:100%"]),
       rule(".seal>svg", ["width:48mm", "height:48mm", "animation:none"]),
       rule("svg.seal--struck", ["animation:none"]),
