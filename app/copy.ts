@@ -1,4 +1,5 @@
-import type { Band, CheckId, DimensionId, Forensics, Reason } from "../core/index";
+import type { Band, CheckId, ConfigEv, DimensionId, Forensics, Reason, RepoSignals, TechCategory } from "../core/index";
+import type { EditLang } from "../core/text/langs";
 import type { ExhibitId } from "../core/exhibits/types";
 import type { FunnelLabels } from "../core/viz/funnel";
 import type { ThenNowRow } from "../core/exhibits/types";
@@ -200,3 +201,63 @@ export const FUNNEL_LABELS: FunnelLabels = {
 export const THEN_NOW_LABEL: Readonly<Record<ThenNowRow["id"], string>> = {
   "active-days": "Active days a week", tools: "Tools in use", briefs: "Structured briefs", corrections: "Prompts that correct", practices: "Practices tried",
 };
+
+/** What a dimension's evidence counts, for "needs …". */
+export const EVIDENCE_NOUN: Readonly<Record<string, string>> = {
+  typedTurns: "typed turns", sessions: "sessions", days: "active days", weeks: "active weeks", episodes: "task episodes", editTurns: "edit turns",
+  followUps: "follow-up turns", repos: "active repos", tierEpisodes: "episodes with a known model and effort", editEpisodesInRepo: "edit episodes in git repos",
+};
+/** Why a signal that rests on wording or on habits could not be read. */
+export const SIGNAL_NOTE = {
+  correction: "Briefs needing correction were not read: too few of your prompts open with the English words this version recognises. Steering is scored without them.",
+  cost: "Tokens per landed change needs at least 5 landed commits or PRs, so it was left out.",
+  rework: "Rework was not read: no commit in this window is marked as a revert or a fix in its message.",
+} as const;
+
+export const LANG_LABEL: Readonly<Record<EditLang, string>> = {
+  js: "JavaScript and TypeScript", py: "Python", go: "Go", rust: "Rust", jvm: "Java and Kotlin", dotnet: ".NET", ruby: "Ruby", php: "PHP", swift: "Swift", dart: "Dart",
+  native: "C and C++", shell: "Shell", any: "Task runners", doc: "Documents",
+};
+export const TECH_LABEL: Readonly<Record<TechCategory, string>> = {
+  data: "Data", infra: "Infrastructure", security: "Security", testing: "Testing", ai: "AI", architecture: "Architecture", frontend: "Frontend", mobile: "Mobile", systems: "Systems",
+};
+export const KIND_LABEL: Readonly<Partial<Record<ConfigEv["kind"], string>>> = {
+  skill: "Skills", command: "Commands", agent: "Agents", plugin: "Plugins", "mcp-server": "MCP servers", hook: "Hooks", "instruction-file": "Instruction files", profile: "Profiles",
+};
+export const REPO_SIGNALS_TEXT: Readonly<Record<RepoSignals["status"], string>> = {
+  ok: "Repo signals: read.", partial: "Repo signals: read in part; some repositories could not be read or ran out of time.",
+  off: "Repo signals: off, so nothing was read from your repositories.", "git-missing": "Repo signals: not read, because git was not found or is older than 2.13.",
+};
+
+/** How each dimension is scored, as the engine does it: every component enters as z against the reference. */
+export const FORMULA: Readonly<Record<DimensionId, { formula: string; minimum: string }>> = {
+  leverage: { formula: "0.6 z(sticky actions per typed turn, log2) + 0.4 z(90th percentile successful run)", minimum: "60 typed turns, 5 sessions and 10 days" },
+  orchestration: { formula: "0.35 z(share of windows with two sessions) + 0.30 z(finished subagents per episode) + 0.20 z(scripted runs per week) + 0.15 z(background share)", minimum: "14 days and 20 episodes" },
+  verification: { formula: "0.5 z(edit work checked after the last edit) + 0.3 z(failing checks closed) + 0.2 z(guardrails per active repo)", minimum: "20 edit turns" },
+  steering: { formula: "0.5 z(minus the share of briefs corrected) + 0.5 z(early, substantive interrupts)", minimum: "30 follow-up turns" },
+  context: { formula: "0.35 z(active repos with maintained instruction files) + 0.35 z(artifacts in use, weighted by provenance) + 0.15 z(deliberate resets) + 0.15 z(brief structure)", minimum: "20 episodes or 3 active repos" },
+  judgment: { formula: "0.4 z(deliberate switches per week) + 0.4 z(rho of model tier and task size) + 0.2 z(minus tokens per landed change)", minimum: "30 episodes with a known model and effort" },
+  delivery: { formula: "0.5 z(edit episodes to commit or PR within 24 h) + 0.35 z(minus rework within 72 h) + 0.15 z(PRs per week)", minimum: "10 edit episodes in git repos" },
+};
+/** How scores are made, in words. */
+export const METHOD_SCORING: readonly string[] = [
+  "Each component is transformed and compared with reference v0, a published table of a regular and a strong user. The reference is a set of stated assumptions, not a measured population: a score of 50 is its middle.",
+  "A component counts for at most 3 reference standard deviations, so one unusual signal cannot set a whole dimension.",
+  "Scores are pulled towards the middle when evidence is thin, and a dimension below its minimum evidence is not scored at all.",
+  "An interval is the middle 95% of the scores of resampled sessions, taken over the resamples in which the dimension could be scored, and extended to the score where the score falls outside it.",
+  "Confidence is low, medium or high at 1, 3 or 10 times the minimum evidence, over at least 1, 3 or 6 weeks. The overall needs three dimensions at medium confidence.",
+];
+/** What the numbers cannot say; `--explain` states the same. */
+export const METHOD_LIMITS: readonly string[] = [
+  "Usage counters of skills and plugins carry no dates, so a date range cannot limit how many artifacts are in use.",
+  "Prompt intent is read from English opening words.",
+  "Cost per landed change follows how often you commit, and rework reads commit messages (revert, fixup!, fix:).",
+  "When a project is left out, the file-time check still counts its trace files, as a number only.",
+  "A hard link to a file outside a repository cannot be told from a file inside it.",
+  "Opening a tool's SQLite store while the tool runs can make SQLite create or refresh its small -shm file beside it.",
+  "Two spliced Codex accounts whose limit windows reset at different times are not caught by the usage-limit check.",
+];
+/** Files that are never opened, whatever folder they are in. */
+export const NEVER_OPENED: readonly string[] = [
+  "auth.json and other credential files, *.key, *.keychain, *.kdbx", "Copilot's apps.json and hosts.json", "account, token and credential tables in any store", "the system keychain",
+];
