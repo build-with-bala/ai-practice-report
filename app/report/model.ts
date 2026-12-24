@@ -64,7 +64,7 @@ const round = <T extends number | null>(x: T): T => (x === null ? x : ((Math.rou
 const roundAll = <T extends object>(o: T): T => Object.fromEntries(Object.entries(o).map(([k, v]) => [k, typeof v === "number" ? round(v) : v])) as T;
 const plural = (n: number, one: string, many = `${one}s`): string => `${fmt.count(n)} ${n === 1 ? one : many}`;
 
-/** The report number: the first 8 hex digits of the export's SHA-256, so the same history gives the same number. */
+/** The report number: the first 8 hex digits of the export's SHA-256, so it names exactly those bytes (each scan labels projects afresh, so two runs differ). */
 export function reportNo(json: string): string {
   const h = createHash("sha256").update(json).digest("hex").slice(0, 8).toUpperCase();
   return `${h.slice(0, 4)}-${h.slice(4)}`;

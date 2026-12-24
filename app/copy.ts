@@ -1,4 +1,4 @@
-import type { Band, CheckId, ConfigEv, DimensionId, Forensics, Reason, RepoSignals, TechCategory } from "../core/index";
+import type { Band, CheckId, ConfigEv, DimensionId, Forensics, Reason, RepoSignals, TechCategory, ToolId } from "../core/index";
 import type { EditLang } from "../core/text/langs";
 import type { ExhibitId } from "../core/exhibits/types";
 import type { FunnelLabels } from "../core/viz/funnel";
@@ -261,3 +261,37 @@ export const METHOD_LIMITS: readonly string[] = [
 export const NEVER_OPENED: readonly string[] = [
   "auth.json and other credential files, *.key, *.keychain, *.kdbx", "Copilot's apps.json and hosts.json", "account, token and credential tables in any store", "the system keychain",
 ];
+
+/** The widest line the terminal text uses. */
+const WIDTH = 100;
+/** Text wrapped at word boundaries, each line after the first (and the first too) indented. */
+export function wrap(text: string, indent = 0): string[] {
+  const pad = " ".repeat(indent);
+  const lines: string[] = [];
+  let line = "";
+  for (const word of text.split(/\s+/).filter((w) => w !== "")) {
+    if (line !== "" && indent + line.length + 1 + word.length > WIDTH) { lines.push(pad + line); line = word; } else line = line === "" ? word : `${line} ${word}`;
+  }
+  return line === "" ? lines : [...lines, pad + line];
+}
+
+const FLAGS: ReadonlyArray<readonly [string, string]> = [
+  ["--out PATH", "write the report to PATH (default: in ~/.ai-practice/reports/)"],
+  ["--no-open", "do not open the report in a browser"],
+  ["--name TEXT", "put a name on the report (80 characters at most)"],
+  ["--anonymize", "show labels instead of the names of your projects and setup"],
+  ["--tools LIST", "read only these tools, separated by commas"],
+  ["--since YYYY-MM-DD", "leave out everything before this day"],
+  ["--no-repo-signals", "read nothing from your git repositories"],
+  ["--json", "also write the anonymous export as JSON"],
+  ["--share-card[=FIELDS]", "also write a share card (SVG): name, roles, ledger, band, date"],
+  ["--export-for-employer", "also write the unsigned, self-reported export (.aiprof)"],
+  ["--explain", "list what a run would read, read nothing, and stop"],
+  ["--version", "print the version"],
+  ["-h, --help", "print this help"],
+];
+export function helpText(tools: readonly ToolId[]): string {
+  const width = Math.max(...FLAGS.map(([f]) => f.length)) + 4;
+  return ["ai-practice: a private report on how you work with coding agents", "", "Usage: ai-practice [options]", "",
+    ...FLAGS.map(([f, text]) => `  ${f.padEnd(width - 2)}${text}`), "", ...wrap(`Tools: ${tools.join(", ")}`), "", ...PRIVACY_STATEMENT.flatMap((s) => wrap(s)), ""].join("\n");
+}
